@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peering Performance Report - {{ date }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ============================================================
+           1. DESAIN KHUSUS CETAK (A4 PORTRAIT)
+           ============================================================ */
+        @page { 
+            size: A4; 
+            margin: 1.5cm; 
+        }
+        body { 
+            background: #fff; 
+            color: #000; 
+            font-family: 'Times New Roman', serif; 
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        h1, h2, h3, h4, h5, .section-title { 
+            font-family: 'Helvetica', Arial, sans-serif; 
+            font-weight: bold; 
+        }
+        
+        .header { 
+            border-bottom: 4px solid #333; 
+            padding-bottom: 15px; 
+            margin-bottom: 25px; 
+        }
+        
+        .section-title { 
+            background: #f4f4f4; 
+            padding: 8px 12px; 
+            font-weight: bold; 
+            border-left: 6px solid #e74c3c; 
+            margin-top: 25px; 
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-size: 13px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .summary-box {
+            border: 1px solid #dee2e6;
+            background-color: #fafafa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* Optimization for Print Layouts */
+        .table { margin-bottom: 0; }
+        .table-bordered { border: 1px solid #444 !important; }
+        .table-bordered th, .table-bordered td { border: 1px solid #444 !important; padding: 8px !important; }
+        .table-dark { background-color: #212529 !important; color: #fff !important; }
+        
+        /* Page Break Control */
+        .table tr {
+            page-break-inside: avoid;
+        }
+        .page-break-before {
+            page-break-before: always;
+        }
+        .no-break-section {
+            page-break-inside: avoid;
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            body { padding: 0 !important; margin: 0 !important; }
+            .container { max-width: 100%; width: 100%; padding: 0; }
+            .watermark { opacity: 0.05 !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+        
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            opacity: 0.05;
+            font-size: 60px;
+            color: #000;
+            z-index: -1;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .italic { font-style: italic; }
+        .text-danger { color: #dc3545 !important; }
+        .text-success { color: #198754 !important; }
+        .row-total-final { background-color: #f1f3f5 !important; font-weight: bold; border-top: 2px solid #333 !important; }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-5 no-print bg-dark text-white p-3 rounded shadow">
+        <div>
+            <h6 class="mb-0 fw-bold"><i class="fas fa-file-contract me-2 text-warning"></i> OFFICIAL PERFORMANCE REPORT (V9.1)</h6>
+            <small class="opacity-75">Production Analytics & Cumulative ASN Performance Audit.</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-light px-3">Dashboard</a>
+            <button onclick="window.print()" class="btn btn-sm btn-warning fw-bold px-3">
+                <i class="fas fa-print me-1"></i> PRINT / SAVE PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header d-flex justify-content-between align-items-start">
+            <div style="flex: 1;">
+                <h2 class="mb-0 text-primary fw-bold">TELEMEDIA PRIMA NUSANTARA</h2>
+                <h4 class="text-dark fw-bold">PEERING PERFORMANCE REPORT</h4>
+                <p class="text-muted mb-0">Operational Division - Network Operations Center (NOC)</p>
+            </div>
+            <div class="text-end" style="width: 280px;">
+                <img src="/favicon.ico" alt="Logo" style="height: 60px; margin-bottom: 8px;">
+                <h6 class="mb-0 fw-bold">Date: {{ date }}</h6>
+                <small class="text-muted">ID: RPT-{{ date[-4:] }}-AS153087-PROD</small>
+            </div>
+        </div>
+
+        <div class="watermark">CONFIDENTIAL DOCUMENT</div>
+
+        <div class="summary-box mb-4 shadow-sm no-break-section">
+            <h6 class="fw-bold border-bottom pb-2 mb-3 text-secondary">EXECUTIVE SUMMARY</h6>
+            <div class="row text-center">
+                <div class="col-4 border-end">
+                    <small class="text-muted d-block text-uppercase small">SLA Breach (Phase 3)</small>
+                    <span class="fs-4 fw-bold text-danger">{{ stats.phase3_candidates|length }} Peers</span>
+                </div>
+                <div class="col-4 border-end">
+                    <small class="text-muted d-block text-uppercase small">Most Volatile Peer</small>
+                    <span class="fs-4 fw-bold">AS{{ stats.most_flapping[0].asn if stats.most_flapping else 'N/A' }}</span>
+                </div>
+                <div class="col-4">
+                    <small class="text-muted d-block text-uppercase small">Audit Scope</small>
+                    <span class="fs-4 fw-bold text-success">{{ stats.full_performance|length }} ASNs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5 no-break-section">
+            <h5 class="section-title">I. Compliance Breaches & Recommendations</h5>
+            <p class="text-muted mb-3 italic">
+                Daftar peer di bawah ini telah melampaui ambang batas downtime 14 hari (Phase 3).
+            </p>
+            <table class="table table-bordered table-sm">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th width="15%">ASN</th>
+                        <th width="25%">IP IDENTIFIER</th>
+                        <th width="30%">SLA STATUS</th>
+                        <th width="30%">NOC RECOMMENDATION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in stats.phase3_candidates %}
+                    <tr class="text-center">
+                        <td class="fw-bold">AS{{ item.asn }}</td>
+                        <td class="small">{{ item.ip }}</td>
+                        <td class="text-danger fw-bold">SLA PHASE 3 BREACHED</td>
+                        <td class="fw-bold small">TERMINATE / REVIEW SESSION</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center py-4 text-muted">No Phase 3 violations detected. All monitored peers are within SLA.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-4 mb-5 no-break-section">
+            <div class="col-6">
+                <h5 class="section-title" style="border-left-color: #f39c12;">II. Top 5 Flaps</h5>
+                <p class="small text-muted mb-2">Instabilitas terdeteksi (Gap &lt; 300s) dalam 30 hari terakhir.</p>
+                <table class="table table-bordered table-striped table-sm">
+                    <thead class="table-secondary text-center">
+                        <tr>
+                            <th>ASN IDENT</th>
+                            <th class="text-end">Total Flap Events</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in stats.most_flapping %}
+                        <tr>
+                            <td class="fw-bold text-center">AS{{ item.asn }} <br><span class="small text-muted fw-normal">{{ item.ip }}</span></td>
+                            <td class="text-end text-danger fw-bold">{{ item.cnt }} Records</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="2" class="text-center text-muted small py-3">No flapping records in database.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-6">
+                <h5 class="section-title" style="border-left-color: #27ae60;">III. Top 5 Most Stable Peers</h5>
+                <p class="small text-muted mb-2">Partner dengan stabilitas sesi tinggi (Est. 100% Uptime).</p>
+                <table class="table table-bordered table-sm">
+                    <thead class="table-secondary text-center">
+                        <tr>
+                            <th>ASN IDENT</th>
+                            <th class="text-end">Uptime Est.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in stats.most_stable %}
+                        <tr>
+                            <td class="fw-bold text-center text-success">AS{{ item.asn }} <br><span class="small text-muted fw-normal">{{ item.ip }}</span></td>
+                            <td class="text-end fw-bold text-dark">{{ item.uptime }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5 no-break-section">
+            <div class="col-6">
+                <h5 class="section-title" style="border-left-color: #3498db;">IV. Top 5 Fast Recoveries</h5>
+                <ul class="list-group list-group-flush border small">
+                    {% for item in stats.fastest_recovery %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+                        <span><b class="text-primary">AS{{ item.asn }}</b> <br><small class="text-muted">{{ item.ip }}</small></span>
+                        <span class="badge bg-success rounded-pill px-3">{{ item.min }} mins</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-6">
+                <h5 class="section-title" style="border-left-color: #95a5a6;">V. Top 5 Slowest Recoveries</h5>
+                <ul class="list-group list-group-flush border small">
+                    {% for item in stats.slowest_recovery %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+                        <span><b class="text-dark">AS{{ item.asn }}</b> <br><small class="text-muted">{{ item.ip }}</small></span>
+                        <span class="badge bg-danger rounded-pill px-3">{{ item.min }} mins</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-5 mb-5 no-break-section">
+            <div class="col-5 text-center">
+                <p class="mb-5 fw-bold">Approved By,</p>
+                <div style="margin-top: 50px; border-top: 2px solid #000; width: 180px; margin-left: auto; margin-right: auto;"></div>
+                <p class="mt-1 fw-bold text-uppercase">NOC Manager</p>
+            </div>
+            <div class="col-2"></div>
+            <div class="col-5 text-center">
+                <p class="mb-5 fw-bold">Prepared By,</p>
+                <div style="margin-top: 50px; border-top: 2px solid #000; width: 180px; margin-left: auto; margin-right: auto;"></div>
+                <p class="mt-1 fw-bold text-uppercase">Telemedia NOC Automation</p>
+            </div>
+        </div>
+
+        <div class="page-break-before">
+            <h5 class="section-title" style="border-left-color: #6c5ce7;">VI. Full Network Peer Performance Overview</h5>
+            <p class="text-muted mb-3 small">
+                Tabel di bawah ini merangkum seluruh rekam jejak aktivitas jaringan per-ASN (Akumulasi Sesi).
+            </p>
+            <table class="table table-bordered table-striped table-sm align-middle">
+                <thead class="table-light text-center small fw-bold">
+                    <tr>
+                        <th width="15%">ASN IDENT</th>
+                        <th width="15%">FLAPPING</th>
+                        <th width="15%">HARD DOWN</th>
+                        <th width="15%">RECOVER</th>
+                        <th width="20%">EMAIL SENT</th>
+                        <th width="20%">PARTNER REPLY</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    {% if stats.full_performance %}
+                        {% for item in stats.full_performance %}
+                        <tr>
+                            <td class="fw-bold text-dark">AS{{ item.asn }}</td>
+                            <td>
+                                <span class="{% if item.flapping > 10 %}text-danger fw-bold{% else %}text-muted{% endif %}">
+                                    {{ item.flapping }}x
+                                </span>
+                            </td>
+                            <td>
+                                <span class="{% if item.hard_down > 0 %}text-danger fw-bold{% else %}text-muted{% endif %}">
+                                    {{ item.hard_down }}
+                                </span>
+                            </td>
+                            <td class="text-success fw-bold">{{ item.recover }}</td>
+                            <td>
+                                <span class="badge bg-light text-dark border">{{ item.email_sent }} Emails</span>
+                            </td>
+                            <td>
+                                {% if item.email_reply == 1 %}
+                                    <span class="badge bg-success-subtle text-success border border-success px-2 py-1" style="font-size: 10px;">
+                                        <i class="fas fa-check-circle me-1"></i> RECEIVED
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted small">No Response</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                        {% if grand_total %}
+                        <tr class="row-total-final text-center">
+                            <td class="text-uppercase fw-bold">Grand Total</td>
+                            <td>{{ grand_total.flapping }}x</td>
+                            <td>{{ grand_total.hard_down }}</td>
+                            <td>{{ grand_total.recover }}</td>
+                            <td>{{ grand_total.email_sent }}</td>
+                            <td>{{ grand_total.replies_received }} Total</td>
+                        </tr>
+                        {% endif %}
+
+                    {% else %}
+                        <tr><td colspan="6" class="py-5 text-muted italic text-center">No audit data available for this period.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-5 text-center text-muted" style="border-top: 1px solid #eee; padding-top: 15px; font-size: 10px;">
+            <p>
+                \u23f0 Report Generated: {{ date }} (NOC Standard Time)<br>
+                This document is an automated output from <strong>Telemedia NOC Bot Engine V9.1</strong>.<br>
+                Data source: Production PostgreSQL. Audit Logic: ASN Cumulative Aggregation.<br>
+                Unauthorized duplication or distribution is strictly prohibited. &copy; 2025 PT. Telemedia Prima Nusantara.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

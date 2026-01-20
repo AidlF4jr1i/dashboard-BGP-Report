@@ -1,0 +1,315 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark m-0">System Overview</h2>
+    
+    <div class="text-end">
+        <div id="ws-status" class="badge bg-danger shadow-sm px-3 py-2 mb-1">
+            <i class="fas fa-plug me-1"></i> WS: Disconnected
+        </div>
+        <div class="text-muted small fw-bold" id="live-clock-utc">Time: --:--:-- UTC</div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md">
+        <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+            <div class="card-body py-3">
+                <h6 class="text-uppercase opacity-75 small fw-bold">Critical Down</h6>
+                <h1 class="display-5 fw-bold mb-0" id="stat-down">{{ down }}</h1>
+                <small><i class="fas fa-exclamation-triangle"></i> Peers Down &gt; 5 Mins</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md">
+        <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+            <div class="card-body py-3">
+                <h6 class="text-uppercase opacity-75 small fw-bold">On Probation</h6>
+                <h1 class="display-5 fw-bold mb-0" id="stat-probation">{{ whitelisted }}</h1>
+                <small><i class="fas fa-shield-alt"></i> Muted / Whitelisted</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md">
+        <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">
+            <div class="card-body py-3">
+                <h6 class="text-uppercase opacity-75 small fw-bold">Recovering</h6>
+                <h1 class="display-5 fw-bold mb-0" id="stat-recovery">{{ rec }}</h1>
+                <small><i class="fas fa-hourglass-half"></i> Stabilizing Timer</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md">
+        <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #2980b9, #3498db);">
+            <div class="card-body py-3">
+                <h6 class="text-uppercase opacity-75 small fw-bold">Expansion</h6>
+                <h1 class="display-5 fw-bold mb-0">{{ p1 }}</h1>
+                <small><i class="fas fa-network-wired"></i> Same IXP Discovery</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md">
+        <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #16a085, #1abc9c);">
+            <div class="card-body py-3">
+                <h6 class="text-uppercase opacity-75 small fw-bold">New Peers</h6>
+                <h1 class="display-5 fw-bold mb-0">{{ p2 }}</h1>
+                <small><i class="fas fa-user-plus"></i> Leads Discovery</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                <h5 class="mb-0 fw-bold text-dark">
+                    <i class="fas fa-fire text-danger me-2"></i> Active SLA Breaches
+                </h5>
+                <small class="text-muted d-none d-md-inline">
+                    Priority notification threshold
+                </small>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ASN</th>
+                                <th>Duration</th>
+                                <th>Incident Type & Phase</th>
+                                <th class="text-center">Send Alert</th>
+                                <th class="text-end">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sla-tbody">
+                            {% if sla_list %}
+                                {% for item in sla_list %}
+                                <tr id="sla-row-{{ item.asn }}">
+                                    <td class="fw-bold">
+                                        AS{{ item.asn }}
+                                        {% if item.is_flapping %}
+                                            <span class="badge bg-info-subtle text-info border border-info ms-1 small" style="font-size: 0.65rem;">FLAP</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-muted small">{{ item.duration }}</td>
+                                    <td>
+                                        {% if item.is_flapping %}
+                                            {% if item.phase == 1 %}
+                                                <span class="badge bg-warning text-dark border border-warning-subtle">Phase 1: Instability</span>
+                                            {% elif item.phase == 2 %}
+                                                <span class="badge text-white border border-danger-subtle" style="background-color: #fd7e14;">Phase 2: Persistent Flap</span>
+                                            {% elif item.phase == 3 %}
+                                                <span class="badge bg-danger border border-white">Phase 3: Unstable Terminate</span>
+                                            {% endif %}
+                                        {% else %}
+                                            {% if item.phase == 1 %}
+                                                <span class="badge bg-warning text-dark border border-warning-subtle">Phase 1: Warning</span>
+                                            {% elif item.phase == 2 %}
+                                                <span class="badge text-white border border-danger-subtle" style="background-color: #fd7e14;">Phase 2: Critical</span>
+                                            {% elif item.phase == 3 %}
+                                                <span class="badge bg-danger border border-white">Phase 3: Shutdown Ready</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Monitoring</span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn btn-outline-primary btn-sm trigger-manual-alert" 
+                                                data-asn="{{ item.asn }}" 
+                                                data-ip="{{ item.remote_ip }}" 
+                                                title="Send Manual Email Alert">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </td>
+                                    <td class="text-end">
+                                        <button class="btn btn-outline-secondary btn-sm view-peer-detail" 
+                                                data-asn="{{ item.asn }}" 
+                                                data-ip="{{ item.remote_ip }}" 
+                                                title="View Technical Details">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-muted">
+                                        <i class="fas fa-check-circle text-success mb-2 fs-3 opacity-50"></i><br>
+                                        No active SLA breaches. Network is healthy.
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-center py-2 border-top">
+                <a href="{{ url_for('analytics') }}" class="small text-decoration-none fw-bold text-primary">View Full Analytics Report &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100" style="border-top: 4px solid #17a2b8 !important;">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                <h5 class="mb-0 fw-bold text-dark">
+                    <i class="fas fa-user-clock text-info me-2"></i> Muted / Whitelisted
+                </h5>
+                <span class="badge bg-info text-dark" id="probation-count">{{ reply_list|length }}</span>
+            </div>
+            <div class="card-body bg-light p-3">
+                {% if reply_list %}
+                    <div class="list-group list-group-flush shadow-sm rounded border" id="probation-list">
+                        {% for item in reply_list %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center" id="prob-item-{{ item.asn }}">
+                            <div class="text-truncate me-2">
+                                <h6 class="mb-0 fw-bold text-primary small">
+                                    AS{{ item.asn }}
+                                    {% if item.is_flapping %}<i class="fas fa-wave-square ms-1 extra-small text-info"></i>{% endif %}
+                                </h6>
+                                {% if item.is_whitelisted %}
+                                    <small class="text-danger extra-small" style="font-size: 0.7rem;">
+                                        <i class="fas fa-history me-1"></i> Ends: {{ item.expiry }}
+                                    </small>
+                                {% else %}
+                                    <small class="text-muted extra-small" style="font-size: 0.7rem;">
+                                        <i class="fas fa-clock me-1"></i> Waiting stability
+                                    </small>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="d-flex gap-1">
+                                <button class="btn btn-link btn-sm p-0 text-primary trigger-manual-alert"
+                                        data-asn="{{ item.asn }}" data-ip="{{ item.remote_ip }}">
+                                    <i class="fas fa-paper-plane small"></i>
+                                </button>
+
+                                {% if item.is_whitelisted %}
+                                    <span class="badge bg-primary rounded-pill small view-peer-detail" 
+                                          style="cursor: pointer;"
+                                          data-asn="{{ item.asn }}" 
+                                          data-ip="{{ item.remote_ip }}"
+                                          title="Click for details">
+                                        <i class="fas fa-shield-alt"></i> Muted
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-success-subtle text-success border border-success rounded-pill small">
+                                        <i class="fas fa-check"></i> Replying
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="alert alert-warning mt-3 mb-0 small border-0 shadow-sm">
+                        <i class="fas fa-info-circle me-1"></i>
+                        <b>Automation PAUSED</b>: ASN ini tidak akan mengirimkan alert baru.
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 text-muted" id="probation-empty">
+                        <i class="fas fa-shield-alt fa-3x mb-3 opacity-25"></i><br>
+                        No peers in probation.<br>
+                        <small>Automation is fully active.</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4 border-0 shadow-sm">
+    <div class="card-body d-flex justify-content-between align-items-center bg-white rounded-3">
+        <div>
+            <h5 class="mb-1 fw-bold text-dark">System Monitoring Status</h5>
+            <p class="text-muted mb-0 small">Core Monitoring V10.5 is Active & Real-time Optimized.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('monitor') }}" class="btn btn-outline-dark me-2 px-3 fw-bold">Live Monitor</a>
+            <a href="{{ url_for('hunter') }}" class="btn btn-primary px-3 fw-bold shadow-sm">Find Potential Peers</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * 1. LIVE UTC CLOCK IMPLEMENTATION
+     */
+    function updateLiveClock() {
+        const now = new Date();
+        const h = String(now.getUTCHours()).padStart(2, '0');
+        const m = String(now.getUTCMinutes()).padStart(2, '0');
+        const s = String(now.getUTCSeconds()).padStart(2, '0');
+        
+        // Encoding fix: \u23f0 = ?, \U0001F30D = ??
+        const timeString = `\u23f0 Time: ${h}:${m}:${s} UTC`;
+        const clockEl = document.getElementById('live-clock-utc');
+        if (clockEl) clockEl.innerText = timeString;
+    }
+    
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    /**
+     * 2. WEBSOCKET CONNECTION HANDLER
+     */
+    const socket = io(window.location.origin);
+
+    socket.on('connect', () => {
+        console.log("[WS] Dashboard connected to stream.");
+        $('#ws-status')
+            .removeClass('bg-danger')
+            .addClass('bg-success')
+            .html('<i class="fas fa-check-circle me-1"></i> WS: Connected');
+    });
+
+    socket.on('disconnect', () => {
+        console.warn("[WS] Dashboard disconnected.");
+        $('#ws-status')
+            .removeClass('bg-success')
+            .addClass('bg-danger')
+            .html('<i class="fas fa-plug me-1"></i> WS: Disconnected');
+    });
+
+    /**
+     * 3. REAL-TIME STATS REFRESH
+     */
+    socket.on('bgp_down', () => {
+        console.log("[WS] New incident detected, refreshing overview...");
+        setTimeout(() => location.reload(), 1000);
+    });
+
+    socket.on('flapping_event', () => {
+        console.log("[WS] Flapping incident detected, refreshing overview...");
+        setTimeout(() => location.reload(), 1000);
+    });
+
+    socket.on('bgp_recovery', () => {
+        console.log("[WS] Peer recovered, refreshing overview...");
+        setTimeout(() => location.reload(), 1000);
+    });
+
+    socket.on('bgp_probation', () => {
+        setTimeout(() => location.reload(), 1000);
+    });
+</script>
+
+<style>
+    .extra-small { font-size: 0.65rem; }
+    .badge { font-weight: 600; }
+    .card { border-radius: 12px; }
+    /* Blink effect untuk status Disconnected */
+    .bg-danger { animation: pulse-red 2s infinite; }
+    @keyframes pulse-red {
+        0% { opacity: 1; }
+        50% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+</style>
+{% endblock %}

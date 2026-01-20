@@ -1,0 +1,272 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Intrusion Intelligence</h2>
+        <small class="text-muted">Monitoring unauthorized access to Core Juniper infrastructure.</small>
+    </div>
+    <div class="text-end">
+        <span class="badge bg-dark p-2">
+            &#x23F0; Last Sync: {{ server_time.strftime('%H:%M:%S') }} UTC
+        </span>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4" style="border-top: 4px solid #dc3545 !important;">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold text-danger">
+            <i class="fas fa-user-shield me-2"></i> Top 10 External Threats (48h)
+        </h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small fw-bold text-uppercase">
+                    <tr>
+                        <th>Source IP</th>
+                        <th class="text-center">Total Hits</th>
+                        <th>Last Detected</th>
+                        <th>Clean Evidence (No Port)</th>
+                        <th class="text-center">Reports Sent</th>
+                        <th class="text-end">Intelligence Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if attackers %}
+                        {% for attacker in attackers %}
+                        <tr id="row-{{ attacker.ip | replace('.', '-') | replace(':', '-') }}">
+                            <td class="fw-bold text-primary">&#x1F30D; {{ attacker.ip }}</td>
+                            <td class="text-center">
+                                <span class="badge bg-danger rounded-pill">{{ attacker.hits }}x</span>
+                            </td>
+                            <td class="small text-muted">{{ attacker.last_seen }}</td>
+                            <td>
+                                <code class="small text-dark">{{ attacker.evidence }}</code>
+                            </td>
+
+                            {# ==========================================================
+                               STATUS: JUMLAH EMAIL ABUSE TERKIRIM (sent_count)
+                               ========================================================== #}
+                            <td class="text-center status-col">
+                                {% set sc = attacker.sent_count if attacker.sent_count is not none else 0 %}
+                                {% if sc == 0 %}
+                                    <span class="badge bg-secondary">0 Sent</span>
+                                {% elif sc == 1 %}
+                                    <span class="badge bg-success">1 Sent</span>
+                                {% else %}
+                                    <span class="badge bg-success">{{ sc }} Sent</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2">
+                                    <button
+                                        class="btn btn-sm btn-outline-dark"
+                                        onclick="analyzeThreat('{{ attacker.ip }}')"
+                                        title="Analyze ASN & Org (RDAP)">
+                                        <i class="fas fa-search-plus me-1"></i> Analyze
+                                    </button>
+
+                                    <button
+                                        class="btn btn-sm btn-danger"
+                                        onclick="intrusionPrepareAbuseReport(this, '{{ attacker.ip }}')"
+                                        title="Prepare & Send Abuse Email">
+                                        <i class="fas fa-paper-plane me-1"></i> Send Report
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted italic">
+                                <i class="fas fa-shield-alt fa-3x mb-3 opacity-25"></i><br>
+                                No malicious external activity detected in the last 48 hours.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * Helper: normalize row id
+     */
+    function intrusionRowIdFromIp(ip) {
+        return 'row-' + String(ip).replace(/[.:]/g, '-');
+    }
+
+    /**
+     * Helper: update badge for "sent_count" ONLY
+     */
+    function intrusionSetSentCountBadge(ip, sentCount) {
+        const rid = intrusionRowIdFromIp(ip);
+        const badge = document.querySelector(`#${rid} .status-col span`);
+        if (!badge) return;
+
+        const n = Number(sentCount || 0);
+        if (n <= 0) {
+            badge.className = "badge bg-secondary";
+            badge.textContent = "0 Sent";
+            return;
+        }
+        badge.className = "badge bg-success";
+        badge.textContent = `${n} Sent`;
+    }
+
+    /**
+     * ANALYZE (RDAP Lookup)
+     * IMPORTANT:
+     * - Nama fungsi dibuat unik supaya tidak bentrok dengan analyzeThreat() dari layout.html
+     * - Analyze TIDAK boleh mengubah kolom Reports Sent.
+     */
+    function intrusionAnalyzeThreat(buttonEl, ip) {
+        const btn = buttonEl;
+        const originalContent = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+        fetch(`/api/security/analyze/${encodeURIComponent(ip)}`)
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.status === "success") {
+                    // Tampilkan ringkas saja (tanpa panel result)
+                    const asnTxt = data.asn ? ("AS" + data.asn) : "N/A";
+                    const orgTxt = data.org || "Unknown";
+                    const emailTxt = data.email || "Not Found";
+                    alert(`RDAP Analyzed:\nIP: ${ip}\nASN: ${asnTxt}\nORG: ${orgTxt}\nAbuse: ${emailTxt}`);
+                } else {
+                    alert("Analyze failed: " + (data && (data.reason || data.error) ? (data.reason || data.error) : "unknown error"));
+                }
+            })
+            .catch(err => {
+                alert("Analyze error: " + String(err));
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            });
+    }
+
+    /**
+     * PREPARE REPORT (Open modal preview)
+     * IMPORTANT:
+     * - Nama fungsi unik supaya tidak bentrok dengan prepareAbuseReport() dari layout.html
+     */
+    function intrusionPrepareAbuseReport(buttonEl, ip) {
+        const btn = buttonEl;
+        const originalContent = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+        const modal = new bootstrap.Modal(document.getElementById('modalManualEmail'));
+        modal.show();
+
+        $('#manual-email-loading').show();
+        $('#manual-email-editor').hide();
+
+        fetch(`/api/security/preview/${encodeURIComponent(ip)}`)
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.status === "success") {
+                    $('#manual-mode-type').val('SECURITY'); // pastikan mode
+                    $('#manual-ip-val').val(ip);
+
+                    $('#manual-recipient').val(data.recipient || "");
+                    $('#manual-cc').val(data.cc || "");
+                    $('#manual-subject').val(data.subject || "");
+                    $('#manual-content-area').html(data.html_content || "");
+
+                    $('#manual-email-loading').hide();
+                    $('#manual-email-editor').fadeIn();
+                } else {
+                    alert("Preview failed: " + (data && data.error ? data.error : "not analyzed yet"));
+                    $('#manual-email-loading').hide();
+                }
+            })
+            .catch(err => {
+                alert("Preview error: " + String(err));
+                $('#manual-email-loading').hide();
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            });
+    }
+
+    /**
+     * Override executeSecuritySend() dari layout.html:
+     * - Setelah send sukses, update Reports Sent badge tanpa reload.
+     *
+     * Catatan: tombol Send di modal memanggil unifiedSendHandler() (layout.html),
+     * yang kalau mode SECURITY akan memanggil executeSecuritySend().
+     * Jadi kita tidak bikin tombol override onclick lagi di sini.
+     */
+    (function patchSecuritySendToUpdateIntrusionBadge(){
+        const original = window.executeSecuritySend;
+        if (typeof original !== "function") return;
+
+        window.executeSecuritySend = function() {
+            const ip = $('#manual-ip-val').val();
+
+            // Jalankan original, tapi kita intercept response dengan cara wrap fetch?
+            // Cara aman: duplikasi logic ringan (karena original tidak return promise).
+            const btn = $('#btnSendManualEmail');
+            btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Sending...');
+
+            const payload = {
+                ip: ip,
+                recipient: $('#manual-recipient').val(),
+                cc: $('#manual-cc').val(),
+                subject: $('#manual-subject').val(),
+                html_content: $('#manual-content-area').html()
+            };
+
+            fetch('/api/security/send', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res && res.status === "success") {
+                    alert(res.message || "Abuse report sent.");
+
+                    // update badge Reports Sent
+                    if (typeof res.sent_count !== "undefined") {
+                        intrusionSetSentCountBadge(ip, res.sent_count);
+                    } else {
+                        // fallback increment +1
+                        const rid = intrusionRowIdFromIp(ip);
+                        const badge = document.querySelector(`#${rid} .status-col span`);
+                        const currentText = badge ? badge.textContent : "0 Sent";
+                        const currentNum = parseInt(currentText, 10) || 0;
+                        intrusionSetSentCountBadge(ip, currentNum + 1);
+                    }
+
+                    // close modal
+                    try {
+                        const mEl = document.getElementById('modalManualEmail');
+                        const mObj = bootstrap.Modal.getInstance(mEl);
+                        if (mObj) mObj.hide();
+                    } catch(e) {}
+                } else {
+                    alert("Send failed: " + (res && res.message ? res.message : "unknown error"));
+                }
+            })
+            .catch(err => {
+                alert("Send error: " + String(err));
+            })
+            .finally(() => {
+                btn.prop('disabled', false).html('<i class="fas fa-paper-plane me-1"></i> Send Email Now');
+            });
+        };
+    })();
+</script>
+{% endblock %}

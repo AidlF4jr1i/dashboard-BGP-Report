@@ -1,0 +1,71 @@
+{
+    "system_vitality": {
+        "uptime_seconds": 103040,
+        "start_time_utc": "2026-01-18 21:55:21",
+        "last_sync_success": "2026-01-20 02:28:39 UTC",
+        "pid": 262616
+    },
+    "summary": {
+        "down_timers": 0,
+        "recovery_timers": 0,
+        "hard_down_active": 2,
+        "flapping_buffered": 6
+    },
+    "history_down": {
+        "32934|2001:7fa:2:5::181": "2026-01-18 16:35:16",
+        "16509|2404:c8:0:a:0:1:6509:1": "2026-01-18 22:10:43"
+    },
+    "pending_recovery": {},
+    "flapping_buffer": [
+        {
+            "asn": 15169,
+            "remote_ip": "2001:de8:12:100::64",
+            "count": 1,
+            "first_seen": "01:17:28 UTC",
+            "last_seen": "01:17:28 UTC",
+            "last_seen_iso": "2026-01-20T01:17:28Z"
+        },
+        {
+            "asn": 20940,
+            "remote_ip": "218.100.36.86",
+            "count": 1,
+            "first_seen": "18:16:16 UTC",
+            "last_seen": "18:16:16 UTC",
+            "last_seen_iso": "2026-01-19T18:16:16Z"
+        },
+        {
+            "asn": 55518,
+            "remote_ip": "103.16.102.12",
+            "count": 1,
+            "first_seen": "10:25:25 UTC",
+            "last_seen": "10:25:25 UTC",
+            "last_seen_iso": "2026-01-19T10:25:25Z"
+        },
+        {
+            "asn": 137295,
+            "remote_ip": "119.11.185.222",
+            "count": 1,
+            "first_seen": "07:45:57 UTC",
+            "last_seen": "07:45:57 UTC",
+            "last_seen_iso": "2026-01-19T07:45:57Z"
+        },
+        {
+            "asn": 139341,
+            "remote_ip": "218.100.74.77",
+            "count": 1,
+            "first_seen": "03:17:44 UTC",
+            "last_seen": "03:17:44 UTC",
+            "last_seen_iso": "2026-01-19T03:17:44Z"
+        },
+        {
+            "asn": 139341,
+            "remote_ip": "2403:1a00::77",
+            "count": 1,
+            "first_seen": "03:17:44 UTC",
+            "last_seen": "03:17:44 UTC",
+            "last_seen_iso": "2026-01-19T03:17:44Z"
+        }
+    ],
+    "manual_handled": {},
+    "last_update": "2026-01-20 02:32:41 UTC"
+}

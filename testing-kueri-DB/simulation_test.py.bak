@@ -1,0 +1,760 @@
+import time
+import json
+import os
+import psycopg2
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timedelta
+
+# ============================================================
+# CONFIG & CONSTANTS
+# ============================================================
+
+# Dummy peers untuk simulasi monitoring_state lokal
+DUMMY_PEERS = [
+    {"asn": 999001, "name": "SIM_PEER_ALPHA"},
+    {"asn": 999002, "name": "SIM_PEER_BRAVO"},
+    {"asn": 999003, "name": "SIM_PEER_CHARLIE"},
+    {"asn": 999004, "name": "SIM_PEER_DELTA"},
+    {"asn": 999005, "name": "SIM_PEER_ECHO"},
+]
+
+# Dummy candidates untuk Peering Discovery (/hunter)
+DUMMY_P1_CANDIDATES = [
+    {
+        "asn": 999101,
+        "name": "SIM_EXPANSION_NET_1",
+        "ixp": "IXP-JKT-1",
+        "ip_remote": "198.51.100.1",
+        "ver": "IPv4",
+        "my_ip_interface": "198.51.100.253",
+    },
+    {
+        "asn": 999102,
+        "name": "SIM_EXPANSION_NET_2",
+        "ixp": "IXP-JKT-2",
+        "ip_remote": "203.0.113.1",
+        "ver": "IPv4",
+        "my_ip_interface": "203.0.113.253",
+    },
+]
+
+DUMMY_P2_CANDIDATES = [
+    {
+        "asn": 999201,
+        "name": "SIM_NEW_NET_1",
+        "ixp": "IXP-JKT-1",
+        "ip_remote": "2001:db8::1",
+        "ver": "IPv6",
+        "my_ip_interface": "2001:db8::253",
+    },
+    {
+        "asn": 999202,
+        "name": "SIM_NEW_NET_2",
+        "ixp": "IXP-SBY-1",
+        "ip_remote": "192.0.2.1",
+        "ver": "IPv4",
+        "my_ip_interface": "192.0.2.253",
+    },
+]
+
+# Dummy peers untuk simulasi OpenBMP (Analytics /api/stats/flapping)
+OPENBMP_DUMMY_PEERS = [
+    {
+        "peer_as": 999501,
+        "name": "SIM_OBMP_ALPHA",
+        "peer_addr": "203.0.113.101",
+        "peer_bgp_id": "192.0.2.101",
+        "down_events": 15,
+    },
+    {
+        "peer_as": 999502,
+        "name": "SIM_OBMP_BRAVO",
+        "peer_addr": "203.0.113.102",
+        "peer_bgp_id": "192.0.2.102",
+        "down_events": 9,
+    },
+    {
+        "peer_as": 999503,
+        "name": "SIM_OBMP_CHARLIE",
+        "peer_addr": "203.0.113.103",
+        "peer_bgp_id": "192.0.2.103",
+        "down_events": 4,
+    },
+]
+
+DB_LOCAL = {
+    "host": "127.0.0.1",
+    "port": "5432",
+    "database": "noc_dashboard",
+    "user": "noc",
+    "password": "admin1234",
+}
+
+# Sama seperti di app.py
+DB_REMOTE = {
+    "host": "10.160.222.187",
+    "port": "5432",
+    "database": "openbmp",
+    "user": "openbmp",
+    "password": "openbmp",
+}
+
+LIVE_STATUS_FILE = "/home/noc/shared-data/live_status.json"
+LIVE_STATUS_BACKUP = "/home/noc/shared-data/live_status.json.bak"
+WA_WORKER_PATH = "/home/noc/webhook-server/send_wa_worker.py"
+
+# Colors
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+CYAN = "\033[96m"
+MAGENTA = "\033[95m"
+RESET = "\033[0m"
+
+# mode interaktif (default), bisa dimatikan dengan argumen --auto
+INTERACTIVE = True
+
+# ============================================================
+# HELPER FUNCTIONS (LOCAL DB)
+# ============================================================
+
+def run_cmd(cmd):
+    subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def fix_permissions(path):
+    try:
+        shutil.chown(path, user="noc", group="noc")
+    except Exception:
+        pass
+
+
+def db_exec(query, params=()):
+    conn = psycopg2.connect(**DB_LOCAL)
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute(query, params)
+    finally:
+        conn.close()
+
+
+def db_exec_many(query, rows):
+    if not rows:
+        return
+    conn = psycopg2.connect(**DB_LOCAL)
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.executemany(query, rows)
+    finally:
+        conn.close()
+
+# ============================================================
+# HELPER FUNCTIONS (REMOTE DB: OpenBMP)
+# ============================================================
+
+def make_openbmp_hash(peer_as: int) -> str:
+    """
+    Buat hash_id 32 char untuk dummy bgp_peers di OpenBMP.
+    Tidak harus MD5, yang penting 32 char konsisten.
+    """
+    base = f"SIMOBMP_{peer_as}"
+    return (base + "0" * 32)[:32]
+
+
+def cleanup_openbmp_dummy():
+    """
+    Hapus data dummy di DB OpenBMP:
+      - peer_event_log untuk peer_hash_id dummy
+      - bgp_peers untuk ASN 999501–999503 dengan nama SIM_OBMP_*
+    """
+    print(f"{YELLOW}[CLEANUP] Hapus data dummy di DB OpenBMP (remote) jika ada...{RESET}")
+    try:
+        conn = psycopg2.connect(**DB_REMOTE)
+    except Exception as e:
+        print(f"{YELLOW}  -> Skip cleanup OpenBMP (tidak bisa connect: {e}){RESET}")
+        return
+
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                for p in OPENBMP_DUMMY_PEERS:
+                    hash_id = make_openbmp_hash(p["peer_as"])
+                    # Hapus event log
+                    try:
+                        cur.execute("DELETE FROM peer_event_log WHERE peer_hash_id = %s", (hash_id,))
+                    except Exception:
+                        # Mungkin tabel atau kolom berbeda ? biarkan saja
+                        pass
+                    # Hapus peer dummy
+                    try:
+                        cur.execute(
+                            """
+                            DELETE FROM bgp_peers
+                             WHERE hash_id = %s
+                                OR (peer_as = %s AND name LIKE 'SIM_OBMP_%')
+                            """,
+                            (hash_id, p["peer_as"]),
+                        )
+                    except Exception:
+                        pass
+    except Exception as e:
+        print(f"{YELLOW}  -> Warning saat cleanup OpenBMP dummy: {e}{RESET}")
+    finally:
+        conn.close()
+
+
+def populate_openbmp_flapping_dummy():
+    """
+    Isi dummy data di DB OpenBMP untuk dipakai oleh /api/stats/flapping:
+      SELECT p.peer_as, COUNT(*)
+      FROM peer_event_log l JOIN bgp_peers p ON l.peer_hash_id = p.hash_id
+      WHERE l.state='down' AND l.timestamp > NOW() - ...
+    """
+    print(f"{GREEN}[STEP] Isi dummy flapping di DB OpenBMP (Analytics)...{RESET}")
+    try:
+        conn = psycopg2.connect(**DB_REMOTE)
+    except Exception as e:
+        print(f"{YELLOW}    -> Skip (tidak bisa connect ke DB_REMOTE: {e}){RESET}")
+        return
+
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                for p in OPENBMP_DUMMY_PEERS:
+                    hash_id = make_openbmp_hash(p["peer_as"])
+
+                    # Bersihkan versi lama untuk peer ini
+                    try:
+                        cur.execute("DELETE FROM peer_event_log WHERE peer_hash_id = %s", (hash_id,))
+                    except Exception:
+                        pass
+                    try:
+                        cur.execute(
+                            """
+                            DELETE FROM bgp_peers
+                             WHERE hash_id = %s
+                                OR (peer_as = %s AND name LIKE 'SIM_OBMP_%')
+                            """,
+                            (hash_id, p["peer_as"]),
+                        )
+                    except Exception:
+                        pass
+
+                    # Insert dummy peer ke bgp_peers
+                    try:
+                        cur.execute(
+                            """
+                            INSERT INTO bgp_peers
+                                (hash_id,
+                                 router_hash_id,
+                                 name,
+                                 peer_rd,
+                                 peer_addr,
+                                 peer_bgp_id,
+                                 peer_as,
+                                 isL3VPN,
+                                 isIPv4,
+                                 isPrePolicy,
+                                 state,
+                                 timestamp)
+                            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NOW())
+                            """,
+                            (
+                                hash_id,
+                                "SIMOBMP_ROUTER_HASH_0000000000000001",
+                                p["name"],
+                                "",
+                                p["peer_addr"],
+                                p["peer_bgp_id"],
+                                p["peer_as"],
+                                False,
+                                True,
+                                True,
+                                0,
+                            ),
+                        )
+                    except Exception as e:
+                        print(
+                            f"{YELLOW}    -> Warning: tidak bisa insert bgp_peers dummy "
+                            f"(AS{p['peer_as']}): {e}{RESET}"
+                        )
+                        # kalau peer saja gagal, lanjut peer berikut
+                        continue
+
+                    # Insert beberapa event "down" ke peer_event_log
+                    try:
+                        count = p.get("down_events", 10)
+                        for i in range(count):
+                            ts = datetime.utcnow() - timedelta(hours=i + 1)
+                            cur.execute(
+                                """
+                                INSERT INTO peer_event_log (peer_hash_id, state, timestamp)
+                                VALUES (%s, %s, %s)
+                                """,
+                                (hash_id, "down", ts),
+                            )
+                    except Exception as e:
+                        print(
+                            f"{YELLOW}    -> Warning: tidak bisa insert peer_event_log dummy "
+                            f"(AS{p['peer_as']}): {e}{RESET}"
+                        )
+
+        print(
+            f"{GREEN}    -> Dummy OpenBMP siap. Buka menu Analytics ? grafik Top Peers Down "
+            f"harus menampilkan AS 999501/999502/999503 (jika tidak kalah oleh data real).{RESET}"
+        )
+    finally:
+        conn.close()
+
+# ============================================================
+# INTERACTIVE CONTROL
+# ============================================================
+
+def wait_user(step_name):
+    """
+    Pause sampai user menekan Enter (mode interaktif),
+    atau hanya sleep sebentar di mode auto.
+    """
+    if INTERACTIVE:
+        print(f"\n{YELLOW}--- [PAUSED] Buka Dashboard & amati: {step_name} ---{RESET}")
+        input(f"{GREEN}Tekan [ENTER] untuk lanjut ke tahap berikutnya...{RESET}")
+    else:
+        print(f"\n{YELLOW}>>> {step_name} (auto mode, sleep 3s)...{RESET}")
+        time.sleep(3)
+    print(f"{CYAN}>>> Melanjutkan: {step_name}{RESET}")
+
+# ============================================================
+# LIVE STATUS JSON
+# ============================================================
+
+def update_live_status(
+    step_label,
+    counters=None,
+    history_down=None,
+    recovery=None,
+    flapping=None,
+    manual=None,
+):
+    """
+    Update /home/noc/shared-data/live_status.json dengan struktur
+    yang cocok dengan monitor.html & index.html.
+    """
+    counters = counters or {}
+    history_down = history_down or {}
+    recovery = recovery or {}
+    flapping = flapping or []
+    manual = manual or {}
+
+    data = {
+        "summary": {
+            "down_timers": len(counters),
+            "recovery_timers": len(recovery),
+            "hard_down_active": len(history_down),
+            "flapping_events_buffered": len(flapping),
+        },
+        "counters": counters,
+        "history_down": history_down,
+        "recovery_process": recovery,
+        "flapping_buffer": flapping,
+        "manual_handled": manual,
+        "last_update": f"[SIM] {step_label}",
+    }
+
+    with open(LIVE_STATUS_FILE, "w") as f:
+        json.dump(data, f, indent=4)
+
+    fix_permissions(LIVE_STATUS_FILE)
+
+# ============================================================
+# WA WORKER SIMULATION
+# ============================================================
+
+def trigger_real_wa_alert():
+    """
+    Trigger worker WA asli (opsional).
+    Bisa di-skip dengan export SIM_SKIP_WA=1.
+    """
+    if os.environ.get("SIM_SKIP_WA") == "1":
+        print(f"{YELLOW}    -> SIM_SKIP_WA=1, WA tidak dikirim (skip).{RESET}")
+        return
+
+    print(f"{MAGENTA}    -> Mengirim Real WA Alert ke HP Anda...{RESET}")
+    dummy_payload = json.dumps(
+        [
+            {"asn": 999001, "time": "10:00:00", "gap": 10},
+            {"asn": 999001, "time": "10:02:00", "gap": 15},
+            {"asn": 999002, "time": "10:05:00", "gap": 60},
+            {"asn": 999003, "time": "10:10:00", "gap": 12},
+        ]
+    )
+
+    try:
+        cmd = ["python3", WA_WORKER_PATH, "BATCH", dummy_payload, "report_flapping"]
+        subprocess.run(cmd, check=True)
+        print(f"{GREEN}    -> WA Terkirim! Cek HP Anda.{RESET}")
+    except Exception as e:
+        print(f"{RED}    -> Gagal kirim WA: {e}{RESET}")
+
+# ============================================================
+# DB SETUP / CLEANUP
+# ============================================================
+
+def cleanup_db():
+    """
+    Hapus semua data dummy (ASN >= 999000) dari:
+      - monitoring_state
+      - email_logs
+      - peering_candidates
+    """
+    print(f"{YELLOW}[CLEANUP] Hapus data dummy lama di DB lokal...{RESET}")
+    try:
+        db_exec("DELETE FROM monitoring_state WHERE asn >= 999000")
+    except Exception as e:
+        print(f"{RED}  -> Gagal bersihkan monitoring_state: {e}{RESET}")
+
+    try:
+        db_exec("DELETE FROM email_logs WHERE asn >= 999000")
+    except Exception as e:
+        print(f"{RED}  -> Gagal bersihkan email_logs: {e}{RESET}")
+
+    try:
+        db_exec("DELETE FROM peering_candidates WHERE asn >= 999000")
+    except Exception as e:
+        print(f"{RED}  -> Gagal bersihkan peering_candidates: {e}{RESET}")
+
+
+def setup():
+    print(f"{YELLOW}[SETUP] Stop service monitor & backup live_status.json...{RESET}")
+    run_cmd("sudo systemctl stop bgp-monitor.service")
+
+    if os.path.exists(LIVE_STATUS_FILE):
+        shutil.copy(LIVE_STATUS_FILE, LIVE_STATUS_BACKUP)
+        fix_permissions(LIVE_STATUS_BACKUP)
+
+    cleanup_db()
+    cleanup_openbmp_dummy()
+
+
+def teardown():
+    print(f"\n{YELLOW}[TEARDOWN] Restore DB & live_status.json, start service...{RESET}")
+    cleanup_db()
+    cleanup_openbmp_dummy()
+
+    if os.path.exists(LIVE_STATUS_BACKUP):
+        shutil.move(LIVE_STATUS_BACKUP, LIVE_STATUS_FILE)
+        fix_permissions(LIVE_STATUS_FILE)
+
+    run_cmd("sudo systemctl start bgp-monitor.service")
+    print(f"{GREEN}[DONE] Sistem kembali ke kondisi normal.{RESET}")
+
+# ============================================================
+# PEERING DISCOVERY (HUNTER) DUMMY DATA
+# ============================================================
+
+def populate_peering_candidates():
+    """
+    Isi tabel peering_candidates dengan dummy:
+      - Priority 1 (Expansion)
+      - Priority 2 (New)
+    Agar menu /hunter menampilkan data lengkap (filter, bulk, dll).
+    """
+    print(f"{GREEN}[STEP] Isi dummy peering_candidates untuk menu Peering Discovery...{RESET}")
+
+    now = datetime.utcnow()
+
+    rows_p1 = [
+        (
+            c["asn"],
+            c["name"],
+            c["ixp"],
+            c["ip_remote"],
+            c["ver"],
+            c["my_ip_interface"],
+            "Expansion",
+            now,
+        )
+        for c in DUMMY_P1_CANDIDATES
+    ]
+
+    rows_p2 = [
+        (
+            c["asn"],
+            c["name"],
+            c["ixp"],
+            c["ip_remote"],
+            c["ver"],
+            c["my_ip_interface"],
+            "New",
+            now,
+        )
+        for c in DUMMY_P2_CANDIDATES
+    ]
+
+    query = """
+        INSERT INTO peering_candidates
+            (asn, name, ixp, ip_remote, ver, my_ip_interface, status, scan_date)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+    """
+
+    try:
+        db_exec_many(query, rows_p1 + rows_p2)
+        print(f"{GREEN}    -> Insert {len(rows_p1)} Expansion + {len(rows_p2)} New peers OK.{RESET}")
+    except Exception as e:
+        print(f"{RED}    -> Gagal insert ke peering_candidates: {e}{RESET}")
+
+# ============================================================
+# EMAIL LOGS DUMMY (UNTUK MENU /logs)
+# ============================================================
+
+def populate_email_logs_failures():
+    """
+    Tambahkan beberapa entry gagal ke email_logs agar halaman /logs
+    menampilkan kasus intro & expansion sekaligus.
+    """
+    print(f"{GREEN}[STEP] Tambah dummy FAILED email_logs...{RESET}")
+    now = datetime.utcnow()
+
+    rows = [
+        (999001, "SIM_ALPHA", "intro", "noc@test.local", "FAILED", "550 Relay denied (simulation)"),
+        (999002, "SIM_BRAVO", "expansion", "noc@test.local", "FAILED", "Timeout connecting to SMTP server"),
+        (999003, "SIM_CHARLIE", "flapping", "noc@test.local", "FAILED", "Temporary DNS failure"),
+    ]
+
+    query = """
+        INSERT INTO email_logs
+            (asn, peer_name, email_type, recipient, status, error_message, sent_at)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
+    """
+
+    rows_with_time = [
+        (asn, name, etype, rcpt, status, err, now)
+        for (asn, name, etype, rcpt, status, err) in rows
+    ]
+
+    try:
+        db_exec_many(query, rows_with_time)
+        print(f"{GREEN}    -> Insert {len(rows)} FAILED email_logs OK.{RESET}")
+    except Exception as e:
+        print(f"{RED}    -> Gagal insert ke email_logs: {e}{RESET}")
+
+# ============================================================
+# MAIN SIMULATION SCENARIO
+# ============================================================
+
+def run_simulation():
+    setup()
+    try:
+        print(f"{GREEN}=== CONTROLLED SIMULATION (END-TO-END DASHBOARD) ==={RESET}")
+        print("Buka http://10.160.222.186:8080 di browser & login sebagai NOC.")
+        print("Ikuti step berikut. Lihat label 'Updated:' di kanan atas Overview.\n")
+
+        # STEP 1: NORMAL STATE
+        update_live_status(
+            "STEP 1 - NORMAL STATE",
+            counters={},
+            history_down={},
+            recovery={},
+            flapping=[],
+        )
+        print(f"{MAGENTA}    -> Overview: semua 0, Live Monitor kosong (network healthy).{RESET}")
+        wait_user("STEP 1: NORMAL STATE (Overview & Live Monitor)")
+
+        # STEP 2: FLAPPING & WA ALERT (+ OpenBMP dummy)
+        flapping_buf = [
+            {"asn": 999001, "gap": 10, "time": "2025-01-01 10:00:00"},
+            {"asn": 999001, "gap": 15, "time": "2025-01-01 10:02:00"},
+            {"asn": 999002, "gap": 60, "time": "2025-01-01 10:05:00"},
+            {"asn": 999003, "gap": 12, "time": "2025-01-01 10:10:00"},
+        ]
+        update_live_status(
+            "STEP 2 - FLAPPING & WA ALERT",
+            counters={},
+            history_down={},
+            recovery={},
+            flapping=flapping_buf,
+        )
+
+        # Tambah satu log gagal ke email_logs
+        try:
+            db_exec(
+                """
+                INSERT INTO email_logs
+                    (asn, peer_name, email_type, recipient, status, error_message)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                """,
+                (999001, "SIM_ALPHA", "flapping", "noc@test.local", "FAILED", "SMTP Error (simulation)"),
+            )
+        except Exception as e:
+            print(f"{RED}    -> Gagal insert log flapping: {e}{RESET}")
+
+        trigger_real_wa_alert()
+        populate_openbmp_flapping_dummy()
+
+        print(f"{MAGENTA}    -> Cek menu Email History, Live Monitor (Flapping Log), "
+              f"dan Analytics (Top Peers Down).{RESET}")
+        wait_user("STEP 2: FLAPPING ALERT (Monitor, Email History, Analytics)")
+
+        # STEP 3: MASS DOWN (PHASE 0)
+        now = datetime.utcnow()
+        rows = [
+            (p["asn"], "down", 0, now, now, False)
+            for p in DUMMY_PEERS
+        ]
+        query = """
+            INSERT INTO monitoring_state
+                (asn, current_state, alert_phase, down_event_start, last_checked, reply_received)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """
+        try:
+            db_exec_many(query, rows)
+        except Exception as e:
+            print(f"{RED}    -> Gagal insert ke monitoring_state (phase 0): {e}{RESET}")
+
+        history_down = {
+            str(p["asn"]): now.strftime("%Y-%m-%d %H:%M:%S")
+            for p in DUMMY_PEERS
+        }
+        update_live_status(
+            "STEP 3 - MASS DOWN (PHASE 0)",
+            counters={},
+            history_down=history_down,
+            recovery={},
+            flapping=[],
+        )
+        print(f"{MAGENTA}    -> Overview: Critical Down = 5, Analytics Donat: full hijau (Phase 0).{RESET}")
+        wait_user("STEP 3: MASS DOWN (Phase 0) - cek Overview & Analytics")
+
+        # STEP 4: ESCALATION PHASE 1 & 2
+        past_40m = datetime.utcnow() - timedelta(minutes=40)
+        past_8d = datetime.utcnow() - timedelta(days=8)
+
+        # Alpha & Bravo -> Phase 1
+        try:
+            db_exec(
+                "UPDATE monitoring_state SET alert_phase=1, down_event_start=%s WHERE asn IN (%s, %s)",
+                (past_40m, DUMMY_PEERS[0]["asn"], DUMMY_PEERS[1]["asn"]),
+            )
+        except Exception:
+            for peer in DUMMY_PEERS[:2]:
+                db_exec(
+                    "UPDATE monitoring_state SET alert_phase=1, down_event_start=%s WHERE asn=%s",
+                    (past_40m, peer["asn"]),
+                )
+
+        # Charlie -> Phase 2
+        db_exec(
+            "UPDATE monitoring_state SET alert_phase=2, down_event_start=%s WHERE asn=%s",
+            (past_8d, DUMMY_PEERS[2]["asn"]),
+        )
+
+        history_down = {
+            str(DUMMY_PEERS[0]["asn"]): past_40m.strftime("%Y-%m-%d %H:%M:%S"),
+            str(DUMMY_PEERS[1]["asn"]): past_40m.strftime("%Y-%m-%d %H:%M:%S"),
+            str(DUMMY_PEERS[2]["asn"]): past_8d.strftime("%Y-%m-%d %H:%M:%S"),
+            str(DUMMY_PEERS[3]["asn"]): now.strftime("%Y-%m-%d %H:%M:%S"),
+            str(DUMMY_PEERS[4]["asn"]): now.strftime("%Y-%m-%d %H:%M:%S"),
+        }
+
+        update_live_status(
+            "STEP 4 - ESCALATION PHASE 1 & 2",
+            counters={},
+            history_down=history_down,
+            recovery={},
+            flapping=[],
+        )
+        print(f"{MAGENTA}    -> Analytics: Phase 0, 1, 2 terisi. Cek tabel SLA di Overview & Analytics.{RESET}")
+        wait_user("STEP 4: ESCALATION Phase 1 & 2 (Analytics)")
+
+        # STEP 5: ESCALATION PHASE 3
+        past_15d = datetime.utcnow() - timedelta(days=15)
+        db_exec(
+            "UPDATE monitoring_state SET alert_phase=3, down_event_start=%s WHERE asn=%s",
+            (past_15d, DUMMY_PEERS[3]["asn"]),
+        )
+
+        history_down[str(DUMMY_PEERS[3]["asn"])] = past_15d.strftime("%Y-%m-%d %H:%M:%S")
+
+        update_live_status(
+            "STEP 5 - ESCALATION PHASE 3",
+            counters={},
+            history_down=history_down,
+            recovery={},
+            flapping=[],
+        )
+        print(f"{MAGENTA}    -> Overview: di tabel SLA harus muncul tombol merah "
+              f"'Shutdown' untuk Delta (AS{DUMMY_PEERS[3]['asn']}).{RESET}")
+        wait_user("STEP 5: Phase 3 (Shutdown Ready) - cek Overview & Analytics")
+
+        # STEP 6: REPLY RECEIVED
+        echo_asn = DUMMY_PEERS[4]["asn"]
+        db_exec("UPDATE monitoring_state SET reply_received=TRUE WHERE asn=%s", (echo_asn,))
+
+        manual = {str(echo_asn): "REPLIED_BY_EMAIL"}
+
+        update_live_status(
+            "STEP 6 - REPLY RECEIVED",
+            counters={},
+            history_down=history_down,
+            recovery={},
+            flapping=[],
+            manual=manual,
+        )
+        print(f"{MAGENTA}    -> Overview: AS{echo_asn} pindah ke kartu 'Incoming Replies' di kanan.{RESET}")
+        wait_user("STEP 6: Reply Handling (Overview)")
+
+        # STEP 7: PARTIAL RECOVERY
+        for peer in DUMMY_PEERS[:2]:
+            db_exec("DELETE FROM monitoring_state WHERE asn=%s", (peer["asn"],))
+            history_down.pop(str(peer["asn"]), None)
+
+        recovery = {
+            str(DUMMY_PEERS[0]["asn"]): "Holding timer 5 menit sebelum dianggap UP",
+            str(DUMMY_PEERS[1]["asn"]): "Holding timer 5 menit sebelum dianggap UP",
+        }
+
+        update_live_status(
+            "STEP 7 - PARTIAL RECOVERY",
+            counters={},
+            history_down=history_down,
+            recovery=recovery,
+            flapping=[],
+            manual=manual,
+        )
+        print(f"{MAGENTA}    -> Overview: Critical Down berkurang, Peers UP (Recover) bertambah.{RESET}")
+        print(f"{MAGENTA}    -> Live Monitor: bagian Recovery Process terisi 2 ASN.{RESET}")
+        wait_user("STEP 7: Partial Recovery (Overview & Live Monitor)")
+
+        # STEP 8: PEERING DISCOVERY + EMAIL LOGS
+        populate_peering_candidates()
+        populate_email_logs_failures()
+        print(f"{MAGENTA}    -> Buka menu Peering Discovery untuk melihat P1 & P2 (filter, bulk, search).{RESET}")
+        print(f"{MAGENTA}    -> Buka menu Email History untuk melihat beberapa contoh error intro/expansion.{RESET}")
+        wait_user("STEP 8: Peering Discovery & Email History")
+
+        print(f"{GREEN}Simulasi selesai. Silakan eksplor semua menu sebelum script selesai.{RESET}")
+
+    except KeyboardInterrupt:
+        print(f"{YELLOW}\n[INTERRUPT] Dihentikan oleh user.{RESET}")
+    except Exception as e:
+        print(f"\n{RED}[ERROR] {e}{RESET}")
+    finally:
+        teardown()
+
+# ============================================================
+# ENTRY POINT
+# ============================================================
+
+if __name__ == "__main__":
+    # mode auto jika ada argumen --auto
+    if len(sys.argv) > 1 and sys.argv[1] == "--auto":
+        INTERACTIVE = False
+
+    if hasattr(os, "geteuid") and os.geteuid() != 0:
+        print("Jalankan dengan sudo (butuh stop/start service & ubah file di /home/noc/shared-data).")
+        sys.exit(1)
+
+    run_simulation()

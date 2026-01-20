@@ -1,0 +1,14 @@
+[
+  {
+    "id": "bgp-notification",
+    "execute-command": "/home/noc/webhook-server/alert_handler.sh",
+    "command-working-directory": "/home/noc/webhook-server",
+    "pass-arguments-to-command": [
+      { "source": "payload", "name": "asn" },
+      { "source": "payload", "name": "count" },
+      { "source": "payload", "name": "email_target" },
+      { "source": "payload", "name": "details_json" },
+      { "source": "payload", "name": "event_type" }
+    ]
+  }
+]

@@ -1,0 +1,520 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark m-0">Live Monitor Status</h2>
+    
+    <div class="text-end">
+        <div id="ws-status" class="badge bg-danger shadow-sm px-3 py-2 mb-1" title="WebSocket Status">
+            <i class="fas fa-plug me-1"></i> WS: Disconnected
+        </div>
+        <div class="text-muted small fw-bold" id="live-clock-utc">Time: --:--:-- UTC</div>
+    </div>
+</div>
+
+<div class="card mb-4 border-start border-5 border-danger shadow-sm">
+    <div class="card-header bg-white fw-bold text-danger d-flex justify-content-between align-items-center py-3 border-bottom">
+        <span><i class="fas fa-level-down-alt me-2"></i> CURRENTLY DOWN SESSION (> 5 MINS)</span>
+        <div class="d-flex align-items-center gap-2">
+            <select class="form-select form-select-sm" style="width: 150px;" onchange="applySort('down', this.value)">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="asn">ASN (A-Z)</option>
+            </select>
+            <span class="badge bg-danger-subtle text-danger border border-danger-subtle" id="countDown">{{ enriched_down|length }} Sessions</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tableDown" class="table table-hover align-middle w-100">
+                <thead class="table-light text-uppercase small fw-bold">
+                    <tr>
+                        <th width="10%">ASN</th>
+                        <th width="15%">Remote IP</th>
+                        <th width="20%">Status / Automation</th>
+                        <th width="18%">Down Since (UTC)</th>
+                        <th width="17%">Duration</th>
+                        <th width="20%" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if enriched_down %}
+                        {% for item in enriched_down %}
+                        <tr id="row-down-{{ item.asn }}-{{ item.remote_ip | replace('.', '-') | replace(':', '-') | replace('/', '-') }}" 
+                            class="down-row" 
+                            data-start-time="{{ item.since_iso }}">
+                            <td class="fw-bold text-danger">AS{{ item.asn }}</td>
+                            <td class="small fw-bold text-muted">{{ item.remote_ip }}</td>
+                            <td class="status-cell">
+                                {% if item.email_count > 0 %}
+                                    <span class="badge bg-primary shadow-sm px-2">
+                                        <i class="fas fa-envelope me-1"></i> Email Sent: {{ item.email_count }}x
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary opacity-75 px-2">
+                                        <i class="fas fa-clock me-1"></i> SLA Timer Active
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="small text-muted fw-bold" data-order="{{ item.since_iso }}">&#x1F30D; {{ item.since_str }}</td>
+                            <td>
+                                <span class="fw-bold text-dark timer-display">
+                                    <i class="fas fa-history text-muted me-1 small"></i> 
+                                    <span class="timer-text">Calculating...</span>
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary view-peer-detail" data-asn="{{ item.asn }}" data-ip="{{ item.remote_ip }}" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-primary trigger-manual-alert" data-asn="{{ item.asn }}" data-ip="{{ item.remote_ip }}" title="Manual Preview/Send">
+                                        <i class="fas fa-paper-plane me-1"></i> Preview
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4 border-start border-5 border-success shadow-sm">
+    <div class="card-header bg-white fw-bold text-success d-flex justify-content-between align-items-center py-3 border-bottom">
+        <span><i class="fas fa-heartbeat me-2"></i> SESSION RECOVERY (Holding 5 Mins)</span>
+        <div class="d-flex align-items-center gap-2">
+            <select class="form-select form-select-sm" style="width: 150px;" onchange="applySort('rec', this.value)">
+                <option value="newest">Recent Recover</option>
+                <option value="timer">Time Remaining</option>
+                <option value="asn">ASN (A-Z)</option>
+            </select>
+            <span class="badge bg-success-subtle text-success border border-success-subtle" id="countRec">{{ enriched_recovery|length }} Sessions</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tableRecovery" class="table table-hover align-middle w-100">
+                <thead class="table-light text-uppercase small fw-bold">
+                    <tr>
+                        <th width="12%">ASN</th>
+                        <th width="23%">Remote IP</th>
+                        <th width="30%">Recovery Status</th>
+                        <th width="35%">Stabilizing Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if enriched_recovery %}
+                        {% for item in enriched_recovery %}
+                        <tr id="row-rec-{{ item.asn }}-{{ item.remote_ip | replace('.', '-') | replace(':', '-') | replace('/', '-') }}"
+                            class="recovery-row"
+                            data-start-time="{{ item.start_iso }}">
+                            <td class="fw-bold text-success">AS{{ item.asn }}</td>
+                            <td class="small fw-bold text-muted">{{ item.remote_ip }}</td>
+                            <td>
+                                <span class="badge bg-success-subtle text-success border border-success px-3">
+                                    <i class="fas fa-sync fa-spin me-1"></i> Stabilizing
+                                </span>
+                            </td>
+                            <td class="fw-bold text-dark recovery-timer-display" data-order="{{ item.start_iso }}">
+                                <span class="recovery-timer-text">-- mins remaining</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4 border-start border-5 shadow-sm" style="border-left-color: #6c5ce7 !important;">
+    <div class="card-header bg-white fw-bold py-3 border-bottom d-flex justify-content-between align-items-center" style="color: #6c5ce7;">
+        <span><i class="fas fa-shield-alt me-2"></i> SESSION PROBATION (7 Days)</span>
+        <div class="d-flex align-items-center gap-2">
+            <select class="form-select form-select-sm" style="width: 150px;" onchange="applySort('prob', this.value)">
+                <option value="newest">Soonest End</option>
+                <option value="asn">ASN (A-Z)</option>
+            </select>
+            <span class="badge bg-indigo-subtle text-indigo border border-indigo-subtle" id="countProb">{{ enriched_probation|length }} Sessions</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info border-0 small py-2 mb-3 shadow-sm">
+            <i class="fas fa-info-circle me-1"></i> <b>Session Mute</b>: Otomasi dijeda khusus untuk IP ini karena penanganan manual sedang berlangsung.
+        </div>
+        <div class="table-responsive">
+            <table id="tableProbation" class="table table-hover align-middle w-100">
+                <thead class="table-light text-uppercase small fw-bold">
+                    <tr>
+                        <th width="12%">ASN</th>
+                        <th width="23%">Remote IP</th>
+                        <th width="20%">Status</th>
+                        <th width="20%">Ends (UTC)</th>
+                        <th width="25%">Time Remaining</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if enriched_probation %}
+                        {% for item in enriched_probation %}
+                        <tr id="row-prob-{{ item.asn }}-{{ item.remote_ip | replace('.', '-') | replace(':', '-') | replace('/', '-') }}">
+                            <td class="fw-bold text-dark">AS{{ item.asn }}</td>
+                            <td class="small fw-bold text-muted">{{ item.remote_ip }}</td>
+                            <td><span class="badge bg-primary px-3 rounded-pill">Muted</span></td>
+                            <td class="small text-muted">{{ item.expiry_str }}</td>
+                            <td class="fw-bold text-indigo" style="color: #6c5ce7;">{{ item.remaining }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card border-start border-5 border-warning shadow-sm mb-5">
+    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div class="fw-bold text-warning">
+            <i class="fas fa-wave-square me-2"></i> FLAPPING PERFORMANCE AUDIT
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <select class="form-select form-select-sm" id="sortFlap" style="width: 150px;" onchange="applySort('flap', this.value)">
+                <option value="newest">Last Seen</option>
+                <option value="count">Most Flaps</option>
+                <option value="asn">ASN (A-Z)</option>
+            </select>
+            <div class="btn-group btn-group-sm shadow-sm" role="group">
+                <button type="button" class="btn btn-outline-warning active" id="btnToggleLive" onclick="switchFlapView('live')">Live Buffer</button>
+                <button type="button" class="btn btn-outline-warning" id="btnToggleHist" onclick="switchFlapView('hist')">Archive</button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div id="viewFlapLive">
+            <div class="table-responsive">
+                <table id="tableFlapping" class="table table-hover align-middle w-100">
+                    <thead class="table-light text-uppercase small fw-bold">
+                        <tr>
+                            <th width="10%">ASN</th>
+                            <th width="20%">Remote IP</th>
+                            <th width="15%">Count</th>
+                            <th width="25%">Range (UTC)</th>
+                            <th width="15%" class="text-end">Last Seen</th>
+                            <th width="15%" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if flapping_summary %}
+                            {% for item in flapping_summary %}
+                            <tr id="row-flap-{{ item.asn }}-{{ item.remote_ip | replace('.', '-') | replace(':', '-') | replace('/', '-') }}">
+                                <td class="fw-bold text-primary">AS{{ item.asn }}</td>
+                                <td class="small fw-bold text-muted">{{ item.remote_ip }}</td>
+                                <td data-order="{{ item.count }}">
+                                    <span class="badge bg-danger px-3 rounded-pill flap-count-val">{{ item.count }}x</span>
+                                </td>
+                                <td class="text-muted small">F: {{ item.first_seen }} <br> L: {{ item.last_seen }}</td>
+                                <td class="text-end fw-bold text-dark flap-last-seen" data-order="{{ item.last_seen_iso }}">
+                                    {{ item.last_seen }}
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-warning trigger-manual-alert" data-asn="{{ item.asn }}" data-ip="{{ item.remote_ip }}" title="Preview Instability Alert">
+                                        <i class="fas fa-envelope"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="viewFlapHist" style="display: none;">
+            <table id="tableFlappingHist" class="table table-hover align-middle w-100">
+                <thead class="table-dark text-uppercase small fw-bold">
+                    <tr><th>ASN</th><th>IP</th><th>Record</th><th>First</th><th>Last</th></tr>
+                </thead>
+                <tbody id="bodyFlapHist"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    const socket = io(window.location.origin, {
+        transports: ['websocket', 'polling'],
+        reconnectionAttempts: 5
+    });
+
+    let dtDown, dtRec, dtProb, dtFlap, dtHist = null;
+
+    function refreshCounters() {
+        if(dtDown) $('#countDown').text(dtDown.rows().count() + " Sessions");
+        if(dtRec) $('#countRec').text(dtRec.rows().count() + " Sessions");
+        if(dtProb) $('#countProb').text(dtProb.rows().count() + " Sessions");
+    }
+
+    function getSid(asn, ip, prefix) {
+        return 'row-' + prefix + '-' + asn + '-' + String(ip).replace(/[.:/]/g, '-');
+    }
+
+    function applySort(tableKey, sortType) {
+        let tableObj;
+        if (tableKey === 'down') tableObj = dtDown;
+        else if (tableKey === 'rec') tableObj = dtRec;
+        else if (tableKey === 'prob') tableObj = dtProb;
+        else if (tableKey === 'flap') tableObj = dtFlap;
+
+        if (!tableObj) return;
+
+        if (sortType === 'newest') {
+            const col = (tableKey === 'flap') ? 4 : 3;
+            tableObj.order([col, 'desc']).draw();
+        } else if (sortType === 'oldest') {
+            tableObj.order([3, 'asc']).draw();
+        } else if (sortType === 'asn') {
+            tableObj.order([0, 'asc']).draw();
+        } else if (sortType === 'timer') {
+            tableObj.order([3, 'asc']).draw();
+        } else if (sortType === 'count') {
+            tableObj.order([2, 'desc']).draw();
+        }
+    }
+
+    socket.on('connect', () => {
+        $('#ws-status').removeClass('bg-danger').addClass('bg-success').html('<i class="fas fa-check-circle me-1"></i> WS: Connected');
+    });
+
+    socket.on('disconnect', () => {
+        $('#ws-status').removeClass('bg-success').addClass('bg-danger').html('<i class="fas fa-plug me-1"></i> WS: Disconnected');
+    });
+
+    // --------------------------------------------------------
+    // WEB SOCKET LISTENERS (SYNCED COLUMNS)
+    // --------------------------------------------------------
+
+    socket.on('bgp_pending_down', (data) => {
+        const sid = getSid(data.asn, data.remote_ip, 'down');
+        if ($('#' + sid).length === 0) {
+            const nowIso = data.start_time ? (data.start_time.endsWith('Z') ? data.start_time : data.start_time + 'Z') : new Date().toISOString();
+            
+            // Sync with 6 columns
+            const newRow = dtDown.row.add([
+                `AS${data.asn}`,
+                data.remote_ip,
+                `<span class="badge bg-secondary opacity-75 px-2"><i class="fas fa-clock me-1"></i> SLA Timer Active</span>`,
+                `Pending...`,
+                `<span class="timer-text">Calculating...</span>`,
+                `<div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-primary view-peer-detail" data-asn="${data.asn}" data-ip="${data.remote_ip}"><i class="fas fa-eye"></i></button>
+                    <button class="btn btn-primary trigger-manual-alert" data-asn="${data.asn}" data-ip="${data.remote_ip}"><i class="fas fa-paper-plane me-1"></i> Preview</button>
+                </div>`
+            ]).node();
+            
+            $(newRow).attr('id', sid).attr('class', 'down-row').attr('data-start-time', nowIso);
+            $(newRow).find('td:eq(0)').addClass('fw-bold text-danger');
+            $(newRow).find('td:eq(1)').addClass('small fw-bold text-muted');
+            $(newRow).find('td:eq(3)').addClass('small text-muted fw-bold').attr('data-order', nowIso);
+            $(newRow).find('td:eq(4)').addClass('fw-bold text-dark timer-display');
+            $(newRow).find('td:eq(5)').addClass('text-center');
+
+            dtDown.draw(false); refreshCounters();
+        }
+    });
+
+    socket.on('bgp_down', (data) => {
+        const sid = getSid(data.asn, data.remote_ip, 'down');
+        const nowIso = data.since ? (data.since.endsWith('Z') ? data.since : data.since + 'Z') : new Date().toISOString();
+        dtRec.row('#' + getSid(data.asn, data.remote_ip, 'rec')).remove().draw(false);
+        
+        if ($('#' + sid).length === 0) {
+            const newRow = dtDown.row.add([
+                `AS${data.asn}`,
+                data.remote_ip,
+                `<span class="badge bg-danger px-2"><i class="fas fa-exclamation-triangle me-1"></i> HARD DOWN</span>`,
+                `Active`,
+                `<span class="timer-text">Calculating...</span>`,
+                `<div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-primary view-peer-detail" data-asn="${data.asn}" data-ip="${data.remote_ip}"><i class="fas fa-eye"></i></button>
+                    <button class="btn btn-primary trigger-manual-alert" data-asn="${data.asn}" data-ip="${data.remote_ip}"><i class="fas fa-paper-plane me-1"></i> Preview</button>
+                </div>`
+            ]).node();
+
+            $(newRow).attr('id', sid).attr('class', 'down-row').attr('data-start-time', nowIso);
+            $(newRow).find('td:eq(0)').addClass('fw-bold text-danger');
+            $(newRow).find('td:eq(1)').addClass('small fw-bold text-muted');
+            $(newRow).find('td:eq(3)').addClass('small text-muted fw-bold').attr('data-order', nowIso);
+            $(newRow).find('td:eq(4)').addClass('fw-bold text-dark timer-display');
+            $(newRow).find('td:eq(5)').addClass('text-center');
+        } else {
+            $(`#${sid} .status-cell`).html(`<span class="badge bg-danger px-2"><i class="fas fa-exclamation-triangle me-1"></i> HARD DOWN</span>`);
+            $(`#${sid} td:eq(3)`).attr('data-order', nowIso);
+        }
+        dtDown.draw(false); refreshCounters();
+    });
+
+    socket.on('bgp_cancel_down', (data) => {
+        dtDown.row('#' + getSid(data.asn, data.remote_ip, 'down')).remove().draw(false);
+        refreshCounters();
+    });
+
+    socket.on('bgp_pending_recovery', (data) => {
+        const sid_down = getSid(data.asn, data.remote_ip, 'down');
+        const sid_rec = getSid(data.asn, data.remote_ip, 'rec');
+        dtDown.row('#' + sid_down).remove().draw(false);
+        
+        if ($('#' + sid_rec).length === 0) {
+            const nowIso = data.start_time ? (data.start_time.endsWith('Z') ? data.start_time : data.start_time + 'Z') : new Date().toISOString();
+            const newRow = dtRec.row.add([
+                `AS${data.asn}`,
+                data.remote_ip,
+                `<span class="badge bg-success-subtle text-success border border-success px-3"><i class="fas fa-sync fa-spin me-1"></i> Stabilizing</span>`,
+                `<span class="recovery-timer-text">5.0 mins remaining</span>`
+            ]).node();
+
+            $(newRow).attr('id', sid_rec).attr('class', 'recovery-row').attr('data-start-time', nowIso);
+            $(newRow).find('td:eq(0)').addClass('fw-bold text-success');
+            $(newRow).find('td:eq(1)').addClass('small fw-bold text-muted');
+            $(newRow).find('td:eq(3)').addClass('fw-bold text-dark recovery-timer-display').attr('data-order', nowIso);
+
+            dtRec.draw(false); refreshCounters();
+        }
+    });
+
+    socket.on('bgp_recovery', (data) => {
+        dtDown.row('#' + getSid(data.asn, data.remote_ip, 'down')).remove().draw(false);
+        dtRec.row('#' + getSid(data.asn, data.remote_ip, 'rec')).remove().draw(false);
+        refreshCounters();
+    });
+
+    socket.on('flapping_event', (data) => {
+        const sid = getSid(data.asn, data.remote_ip, 'flap');
+        const isoTime = data.time_iso || new Date().toISOString();
+
+        if ($('#' + sid).length > 0) {
+            let rowIdx = dtFlap.row('#' + sid).index();
+            let currentVal = parseInt(dtFlap.cell(rowIdx, 2).data()) || 0;
+            let newCount = currentVal + 1;
+
+            dtFlap.cell(rowIdx, 2).data(newCount);
+            $(`#${sid} .flap-count-val`).text(newCount + 'x');
+            $(`#${sid} td:eq(3)`).html(`F: ${data.time} <br> L: ${data.time}`);
+            dtFlap.cell(rowIdx, 4).data(data.time).node().setAttribute('data-order', isoTime);
+
+            dtFlap.row(rowIdx).invalidate().draw(false);
+        } else {
+            // Sync with 6 columns for Table Flapping
+            const newRow = dtFlap.row.add([
+                `AS${data.asn}`,
+                data.remote_ip,
+                1,
+                `F: ${data.time} <br> L: ${data.time}`,
+                data.time,
+                `<button class="btn btn-sm btn-outline-warning trigger-manual-alert" data-asn="${data.asn}" data-ip="${data.remote_ip}"><i class="fas fa-envelope"></i></button>`
+            ]).node();
+
+            $(newRow).attr('id', sid);
+            $(newRow).find('td:eq(0)').addClass('fw-bold text-primary');
+            $(newRow).find('td:eq(1)').addClass('small fw-bold text-muted');
+            $(newRow).find('td:eq(2)').html(`<span class="badge bg-danger px-3 rounded-pill flap-count-val">1x</span>`).attr('data-order', 1);
+            $(newRow).find('td:eq(3)').addClass('text-muted small');
+            $(newRow).find('td:eq(4)').addClass('text-end fw-bold text-dark flap-last-seen').attr('data-order', isoTime);
+            $(newRow).find('td:eq(5)').addClass('text-center');
+
+            dtFlap.draw(false);
+        }
+    });
+
+    $(document).ready(function() {
+        // ENCODING FIX: Unicode Literal for Clock
+        function updateLiveClock() {
+            const now = new Date();
+            const h = String(now.getUTCHours()).padStart(2, '0');
+            const m = String(now.getUTCMinutes()).padStart(2, '0');
+            const s = String(now.getUTCSeconds()).padStart(2, '0');
+            document.getElementById('live-clock-utc').innerText = `\u23F0 Time: ${h}:${m}:${s} UTC`;
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        function updateLiveTimers() {
+            const now = new Date();
+            $('.down-row').each(function() {
+                const startTimeStr = $(this).attr('data-start-time');
+                if (!startTimeStr || startTimeStr === 'None') return;
+                const startTime = new Date(startTimeStr);
+                const diffMs = now - startTime;
+                const diffSec = Math.floor(diffMs / 1000);
+                if (diffSec < 0) return;
+                const d = Math.floor(diffSec / 86400), h = Math.floor((diffSec % 86400) / 3600), m = Math.floor((diffSec % 3600) / 60), s = diffSec % 60;
+                let timeStr = (d > 0 ? d + "d " : "") + (h > 0 || d > 0 ? h + "h " : "") + m + "m " + s + "s";
+                $(this).find('.timer-text').text(timeStr + " ago");
+            });
+            $('.recovery-row').each(function() {
+                const startTimeStr = $(this).attr('data-start-time');
+                if (!startTimeStr || startTimeStr === 'None') return;
+                const startTime = new Date(startTimeStr);
+                const elapsedSec = Math.floor((now - startTime) / 1000);
+                const remainingSec = Math.max(0, 300 - elapsedSec);
+                $(this).find('.recovery-timer-text').text((remainingSec / 60).toFixed(1) + " mins remaining");
+            });
+        }
+        setInterval(updateLiveTimers, 1000);
+
+        const baseConfig = { "pageLength": 10, "lengthMenu": [[5, 10, 50, -1], [5, 10, 50, "All"]] };
+        
+        // INITIALIZE DATATABLES
+        dtDown = $('#tableDown').DataTable({ ...baseConfig, "order": [[3, "desc"]] });
+        dtRec = $('#tableRecovery').DataTable({ ...baseConfig, "order": [[3, "asc"]] });
+        dtProb = $('#tableProbation').DataTable({ ...baseConfig, "order": [[3, "asc"]] });
+        dtFlap = $('#tableFlapping').DataTable({ ...baseConfig, "order": [[4, "desc"]] });
+    });
+
+    function switchFlapView(mode) {
+        if (mode === 'live') {
+            $('#viewFlapLive').show(); $('#viewFlapHist').hide();
+            $('#btnToggleLive').addClass('active'); $('#btnToggleHist').removeClass('active');
+        } else {
+            $('#viewFlapLive').hide(); $('#viewFlapHist').show();
+            $('#btnToggleLive').removeClass('active'); $('#btnToggleHist').addClass('active');
+            loadHistoricalFlaps();
+        }
+    }
+
+    function loadHistoricalFlaps() {
+        $('#bodyFlapHist').html('<tr><td colspan="5" class="text-center py-4"><i class="fas fa-spinner fa-spin me-2"></i> Fetching Logs...</td></tr>');
+        fetch('/api/stats/flapping_historical').then(r => r.json()).then(data => {
+            if (dtHist) dtHist.destroy();
+            let h = '';
+            data.forEach(i => {
+                const safeIp = String(i.remote_ip).replace(/[.:/]/g, '-');
+                h += `<tr id="row-flap-hist-${i.asn}-${safeIp}">
+                        <td class="fw-bold">AS${i.asn}</td>
+                        <td class="small">${i.remote_ip}</td>
+                        <td data-order="${i.count}">${i.count}x</td>
+                        <td class="small">${i.first}</td>
+                        <td class="small text-end" data-order="${i.last_iso}">${i.last}</td>
+                      </tr>`;
+            });
+            $('#bodyFlapHist').html(h);
+            dtHist = $('#tableFlappingHist').DataTable({ "order": [[2, "desc"]] });
+        });
+    }
+</script>
+
+<style>
+    .card { border-radius: 8px; overflow: hidden; }
+    .table thead th { font-size: 0.75rem; color: #555; border-bottom: 2px solid #eee !important; }
+    .bg-danger { animation: pulse-red 2s infinite; }
+    @keyframes pulse-red { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+    .form-select-sm { font-size: 0.75rem; padding-top: 0.1rem; padding-bottom: 0.1rem; }
+    .bg-indigo-subtle { background-color: #f1f0ff; }
+    .text-indigo { color: #6c5ce7; }
+    .btn-group-sm > .btn { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+</style>
+{% endblock %}

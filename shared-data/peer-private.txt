@@ -1,0 +1,71 @@
+group RS-HSP-v4 {
+            type external;
+            local-address 103.134.185.21;
+            import IN-HSP-IPv4;
+            export OUT-HSP-IPv4;
+            peer-as 138840;
+            local-as 153087;
+            neighbor 103.134.185.20 {
+                description "eBGP HSP Transit";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-HSP-v6 {
+            type external;
+            local-address 2404:2f80:10::8a;
+            import IN-HSP-IPv6;
+            export OUT-HSP-IPv6;
+            peer-as 138840;
+            local-as 153087;
+            neighbor 2404:2f80:10::89 {
+                description "eBGP HSP Transit";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+
+ group RS-LA-v4 {
+            type external;
+            local-address 36.37.107.182;
+            import IN-LA-IPv4;
+            export OUT-LA-IPv4;
+            peer-as 4800;
+            local-as 153087;
+            tcp-mss 1440;
+            neighbor 36.37.107.181 {
+                traceoptions {
+                    file BGP-DEBUG-LA size 10m files 5;
+                    flag state;
+                    flag keepalive;
+                }
+                description "eBGP LA Transit";
+                log-updown;
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-LA-v6 {
+            type external;
+            local-address 2400:8000:2600::4e;
+            import IN-LA-IPv6;
+            export OUT-LA-IPv6;
+            peer-as 4800;
+            local-as 153087;
+            tcp-mss 1440;
+            neighbor 2400:8000:2600::4d {
+                traceoptions {
+                    file BGP-DEBUG-LA-v6 size 1m files 2;
+                    flag state;
+                    flag keepalive;
+                }
+                description "eBGP LA Transit";
+                log-updown;
+                family inet6 {
+                    unicast;
+                }
+            }
+        }

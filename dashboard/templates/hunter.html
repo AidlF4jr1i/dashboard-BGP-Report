@@ -1,0 +1,367 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Peering Discovery</h2>
+        <small class="text-muted">
+            Last Scan: {{ last_scan }}
+            {% if is_stale %}
+                <span class="badge bg-danger ms-2"><i class="fas fa-exclamation-circle"></i> Data Old (>30 Days)</span>
+            {% else %}
+                <span class="badge bg-success ms-2"><i class="fas fa-check-circle"></i> Data Fresh</span>
+            {% endif %}
+        </small>
+    </div>
+    
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('refresh_scan') }}" 
+           class="btn btn-dark btn-sm d-flex align-items-center" 
+           onclick="this.classList.add('disabled'); this.innerHTML='<i class=\'fas fa-spinner fa-spin me-1\'></i> Scanning...';">
+            <i class="fas fa-sync-alt me-1"></i> Refresh DB
+        </a>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm py-2" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form action="{{ url_for('send_bulk_request') }}" method="POST" id="formP1">
+    <div class="card mb-5 shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="fas fa-expand-arrows-alt me-2"></i> Priority 1: Expansion</h5>
+                <span class="badge bg-white text-primary ms-3">{{ p1|length }} Candidates</span>
+            </div>
+            
+            <div class="d-flex align-items-center gap-2">
+                <select class="form-select form-select-sm text-dark" style="width: 140px;" onchange="sortData('p1', this.value)">
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="name_desc">Name (Z-A)</option>
+                    <option value="date_new">Newest First</option>
+                </select>
+
+                {% if p1 %}
+                <div class="d-flex align-items-center bg-white rounded px-3 py-1 shadow-sm">
+                    <div class="form-check mb-0 me-3 border-end pe-3">
+                        <input class="form-check-input" type="checkbox" id="selectAllP1" onclick="toggleGroup('p1')">
+                        <label class="form-check-label text-dark small fw-bold" for="selectAllP1">All Visible</label>
+                    </div>
+                    <span class="text-dark small me-3">Selected: <span id="countP1" class="fw-bold text-primary">0</span></span>
+                    <button type="submit" name="bulk_action_mode" value="expansion" class="btn btn-primary btn-sm" onclick="return confirmBulk('p1')">
+                        <i class="fas fa-paper-plane me-1"></i> Request
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="d-flex justify-content-between align-items-center p-3 bg-light border-bottom">
+                <div class="d-flex align-items-center gap-2">
+                    <label class="small fw-bold text-muted">Show:</label>
+                    <select id="limitP1" class="form-select form-select-sm" style="width: 80px;" onchange="applyFilter('p1')">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="all">All</option>
+                    </select>
+                    <span class="small text-muted">entries</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="small fw-bold text-muted">Search:</label>
+                    <input type="text" id="searchP1" class="form-control form-control-sm" placeholder="ASN, Name, or IXP..." onkeyup="applyFilter('p1')">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="tableP1">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="40" class="text-center">#</th>
+                            <th>Target ASN</th>
+                            <th>Name</th>
+                            <th>Target IXP</th>
+                            <th>Remote IP</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyP1">
+                        {% if p1 %}
+                            {% for peer in p1 %}
+                            <tr class="row-item-p1" data-name="{{ peer.name }}" data-date="{{ peer.scan_date_iso }}">
+                                <td class="text-center">
+                                    <input class="form-check-input item-check-p1" type="checkbox" name="selected_peers" 
+                                           value="{{ peer.asn }}|{{ peer.name }}|{{ peer.ixp }}|{{ peer.ip }}|{{ peer.my_ip }}|{{ peer.ver }}"
+                                           onclick="updateCount('p1')">
+                                </td>
+                                <td class="fw-bold text-primary asn-cell">AS{{ peer.asn }}</td>
+                                <td class="name-cell">{{ peer.name[:40] }}</td>
+                                <td class="ixp-cell">{{ peer.ixp }}</td>
+                                <td><span class="badge bg-secondary">{{ peer.ver }}</span> {{ peer.ip }}</td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-outline-primary btn-sm" 
+                                            onclick='sendSingle("{{ peer.asn }}", "{{ peer.name }}", "{{ peer.ixp }}", "{{ peer.ip }}", "{{ peer.my_ip }}", "{{ peer.ver }}", "expansion")'>
+                                        Single Request
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="6" class="text-center text-muted py-4">No expansion opportunities found.</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-2 text-end text-muted small border-top">
+                Showing <span id="showingP1">0</span> of {{ p1|length }} rows
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="{{ url_for('send_bulk_request') }}" method="POST" id="formP2">
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-info text-white py-3 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="fas fa-star me-2"></i> Priority 2: New Peers</h5>
+                <span class="badge bg-white text-info ms-3">{{ p2|length }} Candidates</span>
+            </div>
+            
+            <div class="d-flex align-items-center gap-2">
+                <select class="form-select form-select-sm text-dark" style="width: 140px;" onchange="sortData('p2', this.value)">
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="name_desc">Name (Z-A)</option>
+                    <option value="date_new">Newest First</option>
+                </select>
+
+                {% if p2 %}
+                <div class="d-flex align-items-center bg-white rounded px-3 py-1 shadow-sm">
+                    <div class="form-check mb-0 me-3 border-end pe-3">
+                        <input class="form-check-input" type="checkbox" id="selectAllP2" onclick="toggleGroup('p2')">
+                        <label class="form-check-label text-dark small fw-bold" for="selectAllP2">All Visible</label>
+                    </div>
+                    <span class="text-dark small me-3">Selected: <span id="countP2" class="fw-bold text-info">0</span></span>
+                    <button type="submit" name="bulk_action_mode" value="intro" class="btn btn-info btn-sm text-white" onclick="return confirmBulk('p2')">
+                        <i class="fas fa-envelope me-1"></i> Intro
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="d-flex justify-content-between align-items-center p-3 bg-light border-bottom">
+                <div class="d-flex align-items-center gap-2">
+                    <label class="small fw-bold text-muted">Show:</label>
+                    <select id="limitP2" class="form-select form-select-sm" style="width: 80px;" onchange="applyFilter('p2')">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="all">All</option>
+                    </select>
+                    <span class="small text-muted">entries</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="small fw-bold text-muted">Search:</label>
+                    <input type="text" id="searchP2" class="form-control form-control-sm" placeholder="ASN, Name, or IXP..." onkeyup="applyFilter('p2')">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="tableP2">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="40" class="text-center">#</th>
+                            <th>Target ASN</th>
+                            <th>Name</th>
+                            <th>Target IXP</th>
+                            <th>Remote IP</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyP2">
+                        {% if p2 %}
+                            {% for peer in p2 %}
+                            <tr class="row-item-p2" data-name="{{ peer.name }}" data-date="{{ peer.scan_date_iso }}">
+                                <td class="text-center">
+                                    <input class="form-check-input item-check-p2" type="checkbox" name="selected_peers" 
+                                           value="{{ peer.asn }}|{{ peer.name }}|{{ peer.ixp }}|{{ peer.ip }}|{{ peer.my_ip }}|{{ peer.ver }}"
+                                           onclick="updateCount('p2')">
+                                </td>
+                                <td class="fw-bold text-info asn-cell">AS{{ peer.asn }}</td>
+                                <td class="name-cell">{{ peer.name[:40] }}</td>
+                                <td class="ixp-cell">{{ peer.ixp }}</td>
+                                <td><span class="badge bg-secondary">{{ peer.ver }}</span> {{ peer.ip }}</td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-outline-info btn-sm" 
+                                            onclick='sendSingle("{{ peer.asn }}", "{{ peer.name }}", "{{ peer.ixp }}", "{{ peer.ip }}", "{{ peer.my_ip }}", "{{ peer.ver }}", "intro")'>
+                                        Single Intro
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="6" class="text-center text-muted py-4">No new peers found.</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-2 text-end text-muted small border-top">
+                Showing <span id="showingP2">0</span> of {{ p2|length }} rows
+            </div>
+        </div>
+    </div>
+</form>
+
+<form id="singleForm" method="POST" action="{{ url_for('send_request') }}" style="display: none;">
+    <input type="hidden" name="asn" id="s_asn">
+    <input type="hidden" name="name" id="s_name">
+    <input type="hidden" name="ixp" id="s_ixp">
+    <input type="hidden" name="ip" id="s_ip">
+    <input type="hidden" name="my_ip" id="s_my_ip">
+    <input type="hidden" name="ver" id="s_ver">
+    <input type="hidden" name="action_mode" id="s_mode">
+</form>
+
+<script>
+    // --- JAVASCRIPT LOGIC UPDATE ---
+
+    // 1. Fungsi Sorting Client-Side (FITUR BARU)
+    function sortData(group, sortType) {
+        var tbody = document.getElementById('tbody' + (group === 'p1' ? 'P1' : 'P2'));
+        // Konversi NodeList ke Array agar bisa disort
+        var rows = [].slice.call(tbody.querySelectorAll('tr'));
+        
+        rows.sort(function(a, b) {
+            var valA, valB;
+            
+            if (sortType === 'name_asc' || sortType === 'name_desc') {
+                // Ambil nilai nama dari atribut data-name
+                valA = a.getAttribute('data-name').toUpperCase();
+                valB = b.getAttribute('data-name').toUpperCase();
+                return (sortType === 'name_asc') ? valA.localeCompare(valB) : valB.localeCompare(valA);
+            } else if (sortType === 'date_new') {
+                // Ambil tanggal ISO dari atribut data-date
+                valA = a.getAttribute('data-date');
+                valB = b.getAttribute('data-date');
+                // Newest First: Tanggal besar (terbaru) di atas -> return -1 jika A > B
+                if (valA > valB) return -1;
+                if (valA < valB) return 1;
+                return 0;
+            }
+        });
+
+        // Kosongkan tbody dan isi ulang dengan urutan baru
+        rows.forEach(function(row) {
+            tbody.appendChild(row);
+        });
+
+        // Terapkan ulang filter/limit agar tampilan konsisten
+        applyFilter(group);
+    }
+
+    // 2. Fungsi Utama: Apply Filter & Limit
+    function applyFilter(group) {
+        var input = document.getElementById('searchP' + (group === 'p1' ? '1' : '2'));
+        var filter = input.value.toUpperCase();
+        var limitSelect = document.getElementById('limitP' + (group === 'p1' ? '1' : '2'));
+        var limit = limitSelect.value;
+        
+        var rows = document.getElementsByClassName('row-item-' + group);
+        var visibleCount = 0;
+
+        for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            
+            // Ambil teks dari kolom ASN, Name, dan IXP
+            var asnText = row.querySelector('.asn-cell').textContent || "";
+            var nameText = row.querySelector('.name-cell').textContent || "";
+            var ixpText = row.querySelector('.ixp-cell').textContent || "";
+            
+            var textMatch = (asnText.toUpperCase().indexOf(filter) > -1) || 
+                            (nameText.toUpperCase().indexOf(filter) > -1) ||
+                            (ixpText.toUpperCase().indexOf(filter) > -1);
+
+            // Logika Gabungan: Search Match AND Limit
+            if (textMatch) {
+                if (limit === 'all' || visibleCount < parseInt(limit)) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+            } else {
+                row.style.display = "none";
+            }
+        }
+        
+        // Update Info Text "Showing X of Y rows"
+        document.getElementById('showingP' + (group === 'p1' ? '1' : '2')).innerText = visibleCount;
+    }
+
+    // 3. Logic Toggle Select All (SMART: Hanya pilih yang visible)
+    function toggleGroup(group) {
+        var mainCheck = document.getElementById('selectAllP' + (group === 'p1' ? '1' : '2'));
+        var checkboxes = document.getElementsByClassName('item-check-' + group);
+        
+        for(var i=0; i<checkboxes.length; i++) {
+            var tr = checkboxes[i].closest('tr');
+            if (tr.style.display !== 'none') {
+                checkboxes[i].checked = mainCheck.checked;
+            }
+        }
+        updateCount(group);
+    }
+
+    // 4. Logic Update Counter
+    function updateCount(group) {
+        var count = document.querySelectorAll('.item-check-' + group + ':checked').length;
+        document.getElementById('countP' + (group === 'p1' ? '1' : '2')).innerText = count;
+    }
+
+    // 5. Konfirmasi Bulk
+    function confirmBulk(group) {
+        var count = document.querySelectorAll('.item-check-' + group + ':checked').length;
+        if (count === 0) {
+            alert("Please select at least one peer!");
+            return false;
+        }
+        if (count > 10) {
+            alert("Maximum 10 peers allowed per bulk action.");
+            return false;
+        }
+        var actionName = (group === 'p1') ? "REQUEST (Expansion)" : "INTRO (New)";
+        return confirm("Send " + actionName + " email to " + count + " peers?");
+    }
+
+    // 6. Single Request
+    function sendSingle(asn, name, ixp, ip, my_ip, ver, mode) {
+        if(!confirm("Send single " + mode.toUpperCase() + " email to AS" + asn + "?")) return;
+        document.getElementById('s_asn').value = asn;
+        document.getElementById('s_name').value = name;
+        document.getElementById('s_ixp').value = ixp;
+        document.getElementById('s_ip').value = ip;
+        document.getElementById('s_my_ip').value = my_ip;
+        document.getElementById('s_ver').value = ver;
+        document.getElementById('s_mode').value = mode;
+        document.getElementById('singleForm').submit();
+    }
+
+    // Init: Jalankan filter saat halaman load
+    window.onload = function() {
+        applyFilter('p1');
+        applyFilter('p2');
+    };
+</script>
+{% endblock %}

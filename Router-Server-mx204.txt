@@ -1,0 +1,5838 @@
+## Last commit: 2025-12-06 01:51:19 UTC by root
+version 18.2R2.6;
+system {
+    login {
+        class tpn-admin {
+            permissions view-configuration;
+            allow-commands "(show)|(ping)|(traceroute)|(clear)|(file)|(file show)|(help)|(load)|(monitor)|(op)|(request)|(save)|(set)|(start)|(test)";
+            allow-configuration show;
+        }
+        user rifqi {
+            uid 2003;
+            class super-user;
+            authentication {
+                encrypted-password "$6$9UdruF10$dIcrA3tUuhdqjjtDB1uZEPdM4/ZfGt7jeBxPpJKJzEgGH4YR7iLLbvl77k2Z3t/stTQSrgSkYfvRI3G4a6F0Q."; ## SECRET-DATA
+            }
+        }
+        user asep {
+            uid 2006;
+            class super-user;
+            authentication {
+                encrypted-password "$6$/CP5wAFm$MBEQ1TeiRQ/sdMJRMVxxEsfIOQ9c8UaoLzTM8lAoxGklVO9snT.TLYA8Cf3FFIPEM2V52lnfGwqr5.SJ3CqW31"; ## SECRET-DATA
+            }
+        }
+        user 4kb4r {
+            uid 2002;
+            class super-user;
+            authentication {
+                encrypted-password "$6$jhbK07QV$AK1xENxOHgSNSxsvnl7GVUBJ.reZGk7QLTSNdI/sPxG4dT7y8zjkzy7HzpamT6ktlo3.L2jA1QZEPeD3z74TM/"; ## SECRET-DATA
+            }
+        }
+        user monitor {
+            uid 2008;
+            class tpn-admin;
+            authentication {
+                ssh-rsa "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC8EIW1h/nAqCytDK0uPGz49EQBj1OEAR1ej20BSVcTkIRljnWc5IzJLvoY8CzqdztNpQRW/zzyjR0SqqqQmzkT4xC5efQkqr02dZpA1p94q5vltfc7pN2k+HKV/+JA4/LNlWfkzVXGvIQC1xffaglGO4D53Dktg0mYd4+PnEcpjmCMXtmIMk+rIVXhRwdyyeRiYr/s7xW2AZmgbmWStJEmM5nA6+lkB7E7KoW65C/g6e9aMFka2eWi6kIQP3IdMfQbwOQBfdIkx6uIJsvNq+eMuaarasqAk4GeJFXTmLOGv/z6WnNZbNifomC78HZxj16hz5mtpKj6ddI7L9AM+Yf49Np8B+Fa+Ri+okMc48sgfv1gF8h/6UOUfaLz7VS2d/ybl/Ds+Xn86RbN4Qcg8PKvgcC2wEAxpsI6YeG+tQwrSKcwSIfc+1LyaSaiI4kR36TONflZUIgEIYkSEp9sfZyv676tVxsMBBI+13AGEzDjJaTc2QfwyyL0Ioprdu/vdZE2JyfhCSc2Ku8HkdWpVpGiK1DTdg5FirYZ/zC/YzacGeVPjkAZs7QW0NCK0QRJLyLXf3EcVp9LyIpNYvV8PA5drBJsbU25i4KpWK/cXt4tj4pjix++CoZ64CPOMZrkalsyli/SJ4om7mcTi2oWi6D3V7ow83y1Z2Ee7Jb7G2m4Jw== monitor-mx204@grafana-switch-router"; ## SECRET-DATA
+            }
+        }
+        user sshTest {
+            uid 2001;
+            class super-user;
+            authentication {
+                encrypted-password "$6$JIUuavDs$Y1vqOgjUfcu2VwSW0h90kl35PPVYrAxbNjDVV5aSn5GqCAGEbZzKcfiX.pOuSZ.W1596mWVzb7tUsGRr1z7Tn."; ## SECRET-DATA
+            }
+        }
+        user 4s3p {
+            uid 2007;
+            class super-user;
+            authentication {
+                ssh-rsa "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC/GNResC269aRbTDO/8OcPTHpQAYMp494TtKnUvaDYwhga7OFaKJdeaPIVNnjZ6329yUrgMhyIhOPeQayJxqLsaH5Raqe23k63Sxjc+Myh/6EXGN9NES7exXpDYJ1hoMYcL309VlzuNyoxQP/VyYvb7CUcCHEUYFt/pO0scucbL0gbqKHGag40AFW+AgN8RtB/e9yPXOAzsJl5gfdYNltctxQ3PdWprVD5sck1dKjhynjLWyuQBm9qCaBEhyijjlFUOmzCFdrhFJTxtxnyCwDuyxlLERhpyDtx+x8Bm7z8qGZDugOtcc5J5lKMfqpxlERdHNpek5NDxCxRfKloTrmVPTfj8yGvGRW2Ojmy3Iz+ms3bqMK2S4BLHM8tLnrD0gPzr1npOjsTx00w2E8hsrMdraI8Fdz4hfM88Hsrq3BpsPAkzYt/7SqtQb9P4iExJKV27j2A7FQdz4SRWxdmCqn5EQ7fpvSWDGwgZhC9koY8TBopNJL0+xZ2/yzDe+qcTL36cghol++d7uKx2TXRS3l8CnEMa1gspSYzIl+I8TqX/Y0Yjk/Xu9kwdQXWaQbh88dIOKUKelopAHoIAGnSt3G55gKrpFKEifFy9C70k97a4DR1Ck1ZsJvWrxZAnKtR2AKPj6sZdr6W/g9fsoyfzlT2P5L8kg+1E7g5qW423RO7qQ== 4s3p@160.25.222.22"; ## SECRET-DATA
+            }
+        }
+        message "Unauthorized access prohibited.";
+    }
+    root-authentication {
+        encrypted-password "$6$iacyYbZ3$0gg/fgKArvrPjbbKbONCkJ0xIuXw7YoyZRVZ2cJR4an7MuUFu.IEn0sFyNmi5cvlbufPqGyLmezMRaOKSIgm3."; ## SECRET-DATA
+    }
+    host-name TELEMEDIA-CORE;
+    time-zone WIT;
+    use-imported-time-zones;
+    internet-options {
+        path-mtu-discovery;
+        ipv6-path-mtu-discovery;
+    }
+    authentication-order password;
+    location country-code ID;
+    name-server {
+        1.1.1.3;
+        1.0.0.3;
+        2606:4700:4700::1113;
+        2606:4700:4700::1003;
+        2620:fe::fe;
+        2620:fe::9;
+    }
+    services {
+        ssh {
+            root-login deny;
+            protocol-version v2;
+            port 6122;
+        }
+        netconf {
+            ssh {
+                port 6122;
+            }
+        }
+    }
+    syslog {
+        user * {
+            any emergency;
+        }
+        host 160.25.222.9 {
+            authorization info;
+            firewall info;
+            change-log info;
+            port 1514;
+            source-address 160.25.222.0;
+        }
+        file messages {
+            any notice;
+            authorization info;
+        }
+        file interactive-commands {
+            interactive-commands any;
+        }
+        console {
+            any any;
+        }
+    }
+    ddos-protection {
+        global {
+            flow-detection;
+            flow-detection-mode automatic;
+        }
+    }
+    ntp {
+        server 202.162.32.12 prefer;
+        server 203.114.74.17;
+        server 103.245.159.58;
+        server 202.65.114.202;
+        source-address 160.25.222.0;
+    }
+}
+chassis {
+    fpc 0 {
+        pic 0 {
+            port 0 {
+                speed 100g;
+            }
+            port 1 {
+                speed 100g;
+            }
+            port 2 {
+                speed 40g;
+            }
+            port 3 {
+                speed 40g;
+            }
+        }
+    }
+}
+services {
+    rpm {
+        probe CEK-UPSTREM-LA {
+            test PING-GATeWay {
+                target address 36.37.107.181;
+                probe-count 3;
+                probe-interval 1;
+                test-interval 1;
+                source-address 36.37.107.182;
+                thresholds {
+                    successive-loss 1;
+                    total-loss 3;
+                }
+                destination-interface xe-0/1/7.0;
+            }
+        }
+    }
+}
+interfaces {
+    xe-0/1/0 {
+        description "AS137295 PT. NTT Indonesia";
+        hold-time up 0 down 0;
+        unit 0 {
+            family inet {
+                address 119.11.184.238/22;
+            }
+            family inet6 {
+                address 2404:c8:0:a:0:13:8814:1/64;
+            }
+        }
+    }
+    xe-0/1/1 {
+        description IX-CRS317;
+        flexible-vlan-tagging;
+        hold-time up 0 down 0;
+        encapsulation flexible-ethernet-services;
+        unit 0 {
+            description CXC-IX;
+            vlan-id 2563;
+            family inet {
+                address 103.225.173.180/24;
+            }
+            family inet6 {
+                address 2400:9c80:0:173::1530:87/64;
+            }
+        }
+        unit 1 {
+            description "[2559] - ArthavaIX";
+            vlan-id 2559;
+            family inet {
+                address 166.0.202.29/25;
+            }
+            family inet6 {
+                address 2a06:9f44:123::153:87/64;
+            }
+        }
+        unit 2 {
+            description "[2560] - ODIX";
+            vlan-id 2560;
+            family inet {
+                address 218.100.74.92/24;
+            }
+            family inet6 {
+                address 2403:1a00::92/120;
+            }
+        }
+        unit 3 {
+            description "[2561] - CENTRO-IX";
+            vlan-id 2561;
+            family inet {
+                address 103.138.70.85/26;
+            }
+            family inet6 {
+                address 2404:ce40:3::23/64;
+            }
+        }
+        unit 4 {
+            description "[882] - ABINAWA";
+            vlan-id 882;
+            family inet {
+                address 10.100.100.66/30;
+            }
+        }
+        unit 5 {
+            description "[2558] - AIX (ALIEN-IX)";
+            vlan-id 2558;
+            family inet {
+                address 43.254.82.173/23;
+            }
+            family inet6 {
+                address 2401:91e0:31::1530:87:1/64;
+            }
+        }
+        unit 6 {
+            description "[2557] - OpenIXP - NICE [SWITCH PC24]";
+            vlan-id 2557;
+            family inet {
+                address 218.100.36.204/24;
+            }
+            family inet6 {
+                address 2001:7fa:f::23c/64;
+            }
+        }
+    }
+    xe-0/1/2 {
+        description "IBGP JKT - PLG via MTI";
+        flexible-vlan-tagging;
+        hold-time up 0 down 0;
+        encapsulation flexible-ethernet-services;
+        unit 0 {
+            description "[2551] IBGP MX240 IPv4";
+            vlan-id 2551;
+            family inet {
+                address 160.25.222.2/31;
+            }
+        }
+        unit 1 {
+            description "[2550] IBGP MX240 IPv6";
+            vlan-id 2550;
+            family inet6 {
+                address 2404:97c0:222:222::2/126;
+            }
+        }
+    }
+    xe-0/1/3 {
+        description "PT. Yetoya Solusi Indonesia (JUJUNG ID) RQ202310 - 1026548 RAK A - CAGE D Port 2";
+        flexible-vlan-tagging;
+        hold-time up 0 down 0;
+        encapsulation flexible-ethernet-services;
+        unit 0 {
+            description "[2677] - TransitHSP - AS138840";
+            vlan-id 2677;
+            family inet {
+                address 103.134.185.21/31;
+            }
+            family inet6 {
+                address 2404:2f80:10::8a/126;
+            }
+        }
+        unit 1 {
+            description "[3434] - SGIX - AS55518";
+            vlan-id 3434;
+            family inet {
+                address 103.16.103.57/23;
+            }
+            family inet6 {
+                address 2001:de8:12:100::103:57/64;
+            }
+        }
+    }
+    xe-0/1/4 {
+        description "(IIX-Jakarta) AS7597 - Indonesia Internet Exchange ";
+        hold-time up 0 down 0;
+        unit 0 {
+            family inet {
+                address 123.108.9.16/21;
+            }
+            family inet6 {
+                address 2001:7fa:2:5::110/64;
+            }
+        }
+    }
+    xe-0/1/5 {
+        description CYBER-CCR1072-1G-8S+;
+        flexible-vlan-tagging;
+        hold-time up 0 down 0;
+        encapsulation flexible-ethernet-services;
+        unit 0 {
+            description "[1620] DISTRIBUSI IPv4";
+            vlan-id 1620;
+            family inet {
+                address 160.25.222.22/31;
+            }
+        }
+        unit 1 {
+            description "[1621] DISTRIBUSI IPv6";
+            vlan-id 1621;
+            family inet6 {
+                address 2404:97c0:222:222::5/126;
+            }
+        }
+    }
+    inactive: xe-0/1/6 {
+        description "DATA UTAMA";
+        hold-time up 0 down 0;
+        unit 0 {
+            family inet {
+                address 175.184.239.239/31;
+            }
+            family inet6 {
+                address 2405:c5c0:ff00:13:4654:1530:87:2/126;
+            }
+        }
+    }
+    xe-0/1/7 {
+        description "AS4800 PT.Aplikanusa Lintasarta";
+        hold-time up 0 down 0;
+        unit 0 {
+            family inet {
+                address 36.37.107.182/30;
+            }
+            family inet6 {
+                address 2400:8000:2600::4e/126;
+            }
+        }
+    }
+    fxp0 {
+        description "Monitoring Interface";
+        unit 0 {
+            family inet {
+                address 10.160.222.254/29;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                filter {
+                    input PROTECT-ROUTING-ENGINE-INET4;
+                }
+                address 160.25.222.0/32;
+            }
+            family inet6 {
+                filter {
+                    input PROTECT-ROUTING-ENGINE-INET6;
+                }
+                address 2404:97c0:0222:0222:0000:0000:0000:0022/128;
+            }
+        }
+    }
+}
+snmp {
+    location "CYBER APJII JKT - PT TELEMEDIA PRIMA NUSANTARA";
+    contact "ipnoc@telemedia.link";
+    community TPN {
+        authorization read-only;
+        clients {
+            160.25.222.10/32;
+            160.25.222.234/32;
+            160.25.222.54/32;
+            160.25.222.156/32;
+            160.25.222.23/32;
+            160.25.223.5/32;
+            160.25.223.15/32;
+        }
+    }
+}
+routing-options {
+    bmp {
+        station openBMP {
+            local-address 160.25.222.22;
+            connection-mode active;
+            priority medium;
+            monitor enable;
+            route-monitoring {
+                pre-policy;
+            }
+            station-address 160.25.223.5;
+            station-port 5000;
+            statistics-timeout 60;
+        }
+    }
+    rib inet6.0 {
+        aggregate {
+            route 2404:97c0:200::/40;
+            route 2404:97c0:3100::/40;
+            route 2404:97c0:9700::/40;
+            route 2404:97c0:9800::/40;
+        }
+    }
+    rib inet.0 {
+        aggregate {
+            route 160.25.222.0/24;
+            route 160.25.223.0/24;
+        }
+    }
+    router-id 160.25.222.0;
+    validation {
+        group TPNRPKI {
+            session 160.25.222.6 {
+                port 3323;
+            }
+            session 2404:97c0:221:1000::2 {
+                port 3323;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        graceful-restart;
+        group TPNPLG-iBGP-JUNIPER-MX240-v4 {
+            type internal;
+            local-address 160.25.222.2;
+            import IN-RORR-PLG-IPv4;
+            export OUT-RORR-PLG-IPv4;
+            local-as 153087;
+            graceful-restart;
+            neighbor 160.25.222.3 {
+                description "iBGP To Juniper MX240";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group TPNPLG-iBGP-JUNIPER-MX240-v6 {
+            type internal;
+            local-address 2404:97c0:222:222::2;
+            import IN-RORR-PLG-IPv6;
+            export OUT-RORR-PLG-IPv6;
+            local-as 153087;
+            graceful-restart;
+            neighbor 2404:97c0:222:222::1 {
+                description "iBGPv6 to Juniper MX240";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RR-JKT-IPv4 {
+            type internal;
+            local-address 160.25.222.22;
+            import IN-RORR-JKT-IPv4;
+            export OUT-RORR-JKT-IPv4;
+            local-as 153087;
+            neighbor 160.25.222.23 {
+                description "iBGP To Mikrotik 1072";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RR-JKT-IPv6 {
+            type internal;
+            local-address 2404:97c0:222:222::5;
+            import IN-RORR-JKT-IPv6;
+            export OUT-RORR-JKT-IPv6;
+            local-as 153087;
+            neighbor 2404:97c0:222:222::6 {
+                description "iBGPv6 to Mikrotik 1072";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-BGPTOOLS {
+            type external;
+            local-address 160.25.222.0;
+            hold-time 180;
+            export REDISTRIBUTE-BGP;
+            peer-as 212232;
+            local-as 153087;
+            neighbor 185.230.223.51 {
+                description "eBGP BGPTOOLS.COM";
+                multihop;
+            }
+        }
+        group RS-LA-v4 {
+            type external;
+            local-address 36.37.107.182;
+            import IN-LA-IPv4;
+            export OUT-LA-IPv4;
+            peer-as 4800;
+            local-as 153087;
+            tcp-mss 1440;
+            neighbor 36.37.107.181 {
+                traceoptions {
+                    file BGP-DEBUG-LA size 10m files 5;
+                    flag state;
+                    flag keepalive;
+                }
+                description "eBGP LA Transit";
+                log-updown;
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-LA-v6 {
+            type external;
+            local-address 2400:8000:2600::4e;
+            import IN-LA-IPv6;
+            export OUT-LA-IPv6;
+            peer-as 4800;
+            local-as 153087;
+            tcp-mss 1440;
+            neighbor 2400:8000:2600::4d {
+                traceoptions {
+                    file BGP-DEBUG-LA-v6 size 1m files 2;
+                    flag state;
+                    flag keepalive;
+                }
+                description "eBGP LA Transit";
+                log-updown;
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-HSP-v4 {
+            type external;
+            local-address 103.134.185.21;
+            import IN-HSP-IPv4;
+            export OUT-HSP-IPv4;
+            peer-as 138840;
+            local-as 153087;
+            neighbor 103.134.185.20 {
+                description "eBGP HSP Transit";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-HSP-v6 {
+            type external;
+            local-address 2404:2f80:10::8a;
+            import IN-HSP-IPv6;
+            export OUT-HSP-IPv6;
+            peer-as 138840;
+            local-as 153087;
+            neighbor 2404:2f80:10::89 {
+                description "eBGP HSP Transit";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-IIX-JKT-IPv4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-IIX-JKT-IPv4;
+            export OUT-IIX-JKT-IPv4;
+            peer-as 7597;
+            local-as 153087;
+            multipath;
+            neighbor 123.108.8.111 {
+                description "eBGP IIX-JKT 1";
+                family inet {
+                    unicast;
+                }
+            }
+            neighbor 123.108.9.111 {
+                description "eBGP IIX-JKT 2";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-IIX-JKT-IPv6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-IIX-JKT-IPv6;
+            export OUT-IIX-JKT-IPv6;
+            peer-as 7597;
+            local-as 153087;
+            multipath;
+            neighbor 2001:7fa:2:5:7597:2:0:111 {
+                description "eBGP IIX-JKT 1";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2001:7fa:2:5:7597::111 {
+                description "eBGP IIX-JKT 2";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group Zenlayer-Inc-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 123.108.9.167 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-Inc-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::1a7 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 123.108.9.98 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::162 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 123.108.9.37 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 123.108.8.157 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::125 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:7fa:2:5::9d {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 123.108.10.58 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::24a {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Huawei-Clouds-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 136907;
+            local-as 153087;
+            neighbor 123.108.8.72 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group Huawei-Clouds-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 136907;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::48 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group PCH-AS42-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 42;
+            local-as 153087;
+            neighbor 123.108.9.18 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group PCH-AS42-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 42;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::112 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group META-IIX-JKT-IPv4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 32934;
+            local-as 153087;
+            multipath;
+            neighbor 123.108.9.129 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 123.108.9.130 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 123.108.10.170 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group META-IIX-JKT-IPv6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 32934;
+            local-as 153087;
+            multipath;
+            neighbor 2001:7fa:2:5::181 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:7fa:2:5::182 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:7fa:2:5::2ba {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Imperva-IIX-JKT-IPv4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 19551;
+            local-as 153087;
+            neighbor 123.108.9.175 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Imperva-IIX-JKT-IPv6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 19551;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::1af {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group ByteDance-IIX-JKT-IPv4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 396986;
+            local-as 153087;
+            multipath;
+            neighbor 123.108.10.48 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 123.108.10.86 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ByteDance-IIX-JKT-IPv6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 396986;
+            local-as 153087;
+            multipath;
+            neighbor 2001:7fa:2:5::250 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:7fa:2:5::266 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Cloudflare-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 13335;
+            local-as 153087;
+            neighbor 123.108.9.176 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 7000;
+                        }
+                    }
+                }
+            }
+        }
+        group Cloudflare-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 13335;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::1b0 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 7000;
+                        }
+                    }
+                }
+            }
+        }
+        group KAOPUCLOUD-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 138915;
+            local-as 153087;
+            neighbor 123.108.10.69 {
+                description "eBGP KAOPUCLOUD-IIX-JKT-v4";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group KAOPUCLOUD-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 138915;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::255 {
+                description "eBGP KAOPUCLOUD-IIX-JKT-v6";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group ALIBABA-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 45102;
+            local-as 153087;
+            neighbor 123.108.9.55 {
+                description "eBGP Alibaba-IIX-JKT";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group BIH-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 64096;
+            local-as 153087;
+            neighbor 123.108.11.147 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group BIH-IIX-JKT-v6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 64096;
+            local-as 153087;
+            neighbor 2001:7fa:2:5::3a3 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ALIBABA-CLOUD-IIX-JKT-v4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 24429;
+            local-as 153087;
+            neighbor 123.108.8.50 {
+                description "eBGP Alibaba-IIX-JKT";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group AMAZON-IIX-JKT-IPv4 {
+            type external;
+            local-address 123.108.9.16;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 16509;
+            local-as 153087;
+            multipath;
+            neighbor 123.108.9.182 {
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group AMAZON-IIX-JKT-IPv6 {
+            type external;
+            local-address 2001:7fa:2:5::110;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 16509;
+            local-as 153087;
+            multipath;
+            neighbor 2001:7fa:2:5::1b6 {
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-JKTIX-IPv4;
+            export OUT-JKTIX-IPv4;
+            peer-as 137295;
+            local-as 153087;
+            multipath;
+            neighbor 119.11.184.101 {
+                family inet {
+                    unicast;
+                }
+            }
+            neighbor 119.11.184.102 {
+                family inet {
+                    unicast;
+                }
+            }
+            neighbor 119.11.185.222 {
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-JKTIX-IPv6;
+            export OUT-JKTIX-IPv6;
+            peer-as 137295;
+            local-as 153087;
+            multipath;
+            neighbor 2404:c8:0:a:0:13:7295:1 {
+                description "eBGP JKTIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2404:c8:0:a:0:13:7295:2 {
+                description "eBGP JKTIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2404:c8:0:a:0:13:7295:3 {
+                description "eBGP JKTIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group SG.GS-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 119.11.185.76 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:2:4482:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Cloudflare-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 13335;
+            local-as 153087;
+            neighbor 119.11.184.14 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 7000;
+                        }
+                    }
+                }
+            }
+        }
+        group Cloudflare-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 13335;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:1:3335:1 {
+                description "eBGP Cloudflare-JKTIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group ACE-CDN-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 119.11.186.130 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:13:9341:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group WideHostMedia-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 139995;
+            local-as 153087;
+            neighbor 119.11.185.89 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group WideHostMedia-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 139995;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:13:9995:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group BIH-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 64096;
+            local-as 153087;
+            multipath;
+            neighbor 119.11.186.251 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group BIH-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 64096;
+            local-as 153087;
+            multipath;
+            neighbor 2404:c8:0:a:0:6:4096:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Bursa-Networking-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 150480;
+            local-as 153087;
+            neighbor 119.11.185.207 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-Inc-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 119.11.184.132 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 20940;
+            local-as 153087;
+            multipath;
+            neighbor 119.11.184.37 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 119.11.185.151 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 20940;
+            local-as 153087;
+            multipath;
+            neighbor 2404:c8:0:a:0:2:940:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2404:c8:0:a:0:2:940:2 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ByteDance-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 396986;
+            local-as 153087;
+            multipath;
+            neighbor 119.11.186.124 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 119.11.186.123 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ByteDance-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 396986;
+            local-as 153087;
+            multipath;
+            neighbor 2404:c8:0:a:0:39:6986:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2404:c8:0:a:0:39:6986:2 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Imperva-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 19551;
+            local-as 153087;
+            neighbor 119.11.186.90 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Imperva-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 19551;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:1:9551:2 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group CatoNetwork-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 13150;
+            local-as 153087;
+            neighbor 119.11.184.121 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group DomaiNesia-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 138115;
+            local-as 153087;
+            neighbor 119.11.185.185 {
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group DomaiNesia-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 138115;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:13:8115:1 {
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group KAOPUCLOUD-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 138915;
+            local-as 153087;
+            neighbor 119.11.186.97 {
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group KAOPUCLOUD-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 138915;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:13:8915:1 {
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group META-JKTIX-IPv4-1 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 32934;
+            local-as 153087;
+            neighbor 119.11.184.23 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group META-JKTIX-IPv4-2 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 32934;
+            local-as 153087;
+            neighbor 119.11.184.24 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group META-JKTIX-IPv6-3 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 32934;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:3:2934:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group META-JKTIX-IPv6-4 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 32934;
+            local-as 153087;
+            neighbor 2404:c8:0:a:0:3:2934:2 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Huawei-Clouds-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 136907;
+            local-as 153087;
+            multipath;
+            neighbor 119.11.186.194 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 119.11.186.244 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Huawei-Clouds-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 136907;
+            local-as 153087;
+            multipath;
+            neighbor 2404:c8:0:a:0:13:6907:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2404:c8:0:a:0:13:6907:2 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group AMAZON-JKTIX-IPv4 {
+            type external;
+            local-address 119.11.184.238;
+            hold-time 90;
+            import [ IN-CONTENT-Domestic-IPv4 Damping_Domestic ];
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 16509;
+            local-as 153087;
+            multipath;
+            neighbor 119.11.184.88 {
+                mtu-discovery;
+                out-delay 0;
+                family inet {
+                    unicast;
+                }
+                bfd-liveness-detection {
+                    minimum-interval 300;
+                    multiplier 3;
+                }
+            }
+        }
+        group AMAZON-JKTIX-IPv6 {
+            type external;
+            local-address 2404:c8:0:a:0:13:8814:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 16509;
+            local-as 153087;
+            multipath;
+            neighbor 2404:c8:0:a:0:1:6509:1 {
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-AIX-IXv4 {
+            type external;
+            local-address 43.254.82.173;
+            import IN-AIX-IPv4;
+            export OUT-AIX-IPv4;
+            peer-as 152007;
+            local-as 153087;
+            multipath;
+            neighbor 43.254.82.31 {
+                description "eBGP AIX IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+            neighbor 43.254.82.51 {
+                description "eBGP AIX IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-AIX-IXv6 {
+            type external;
+            local-address 2401:91e0:31::1530:87:1;
+            import IN-AIX-IPv6;
+            export OUT-AIX-IPv6;
+            peer-as 152007;
+            local-as 153087;
+            multipath;
+            neighbor 2401:91e0:31::152:7:31 {
+                description "eBGP AIX IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2401:91e0:31::152:7:51 {
+                description "eBGP AIX IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+				group ALIBABA-CDN-AIX-IPv4 {
+            type external;
+            local-address 43.254.82.173;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 45102;
+            local-as 153087;
+            neighbor 43.254.83.6 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-Inc-AIX-IPv4 {
+            type external;
+            local-address 43.254.82.173;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 43.254.82.2 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-Inc-AIX-IPv6 {
+            type external;
+            local-address 2401:91e0:31::1530:87:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 2401:91e0:31::218:59:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-AIX-IPv4 {
+            type external;
+            local-address 43.254.82.173;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 43.254.83.3 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-AIX-IPv6 {
+            type external;
+            local-address 2401:91e0:31::1530:87:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 2401:91e0:31::24:482:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-AIX-IPv4 {
+            type external;
+            local-address 43.254.82.173;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 43.254.83.5 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-AIX-IPv6 {
+            type external;
+            local-address 2401:91e0:31::1530:87:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 2401:91e0:31::20:940:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-AIX-IPv4 {
+            type external;
+            local-address 43.254.82.173;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 43.254.82.6 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-AIX-IPv6 {
+            type external;
+            local-address 2401:91e0:31::1530:87:1;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 2401:91e0:31::139:341:1 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group RS-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-SGIX-IPv4;
+            export OUT-SGIX-IPv4;
+            peer-as 55518;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.10 {
+                description "eBGP SGIX 1";
+                family inet {
+                    unicast;
+                }
+                authentication-key "$9$wRsoZHkPF39qmBRSrMWbwY2Gj"; ## SECRET-DATA
+            }
+            neighbor 103.16.102.12 {
+                description "eBGP SGIX 2";
+                family inet {
+                    unicast;
+                }
+                authentication-key "$9$jGim5n6AB1h/Cv87-sYDjHkTF"; ## SECRET-DATA
+            }
+            neighbor 103.16.102.13 {
+                description "eBGP SGIX 1";
+                family inet {
+                    unicast;
+                }
+                authentication-key "$9$U0DqPF390ORn/eMX7bwGUjifQ"; ## SECRET-DATA
+            }
+        }
+        group RS-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-SGIX-IPv6;
+            export OUT-SGIX-IPv6;
+            peer-as 55518;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::10 {
+                description "eBGP SGIX 1";
+                family inet6 {
+                    unicast;
+                }
+                authentication-key "$9$l1Ge8xbwgGUHs2TF/C0OrlKv7d"; ## SECRET-DATA
+            }
+            neighbor 2001:de8:12:100::12 {
+                description "eBGP SGIX 2";
+                family inet6 {
+                    unicast;
+                }
+                authentication-key "$9$ZDGH.Qz6pu1FnrK8XdVJZUDm5"; ## SECRET-DATA
+            }
+            neighbor 2001:de8:12:100::13 {
+                description "eBGP SGIX 3";
+                family inet6 {
+                    unicast;
+                }
+                authentication-key "$9$YE2JUq.5n6AmfIhre8LsYg4DH"; ## SECRET-DATA
+            }
+        }
+		group ALIBABA-CDN-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 45102;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.123 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 5000;
+                        }
+                    }
+                }
+            }
+			neighbor 103.16.102.127 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 5000;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 24482;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.30 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 5000;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 24482;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::30 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group Hurricane-Electric-AS6939-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 6939;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.81 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 6000;
+                        }
+                    }
+                }
+            }
+        }
+        group Hurricane-Electric-AS6939-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 6939;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::81 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group Gmax-AS150748-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 150748;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.151 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 6000;
+                        }
+                    }
+                }
+            }
+        }
+        group Gmax-AS150748-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 150748;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::151 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CDN-Domestic-SGIX-IPv4;
+            export OUT-CDN-Domestic-SGIX-IPv4;
+            peer-as 139341;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.103.46 {
+                description "eBGP ACE-CDN 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.103.59 {
+                description "eBGP ACE-CDN 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.103.70 {
+                description "eBGP ACE-CDN 3";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.206 {
+                description "eBGP ACE-CDN 4";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CDN-Domestic-SGIX-IPv6;
+            export OUT-CDN-Domestic-SGIX-IPv6;
+            peer-as 139341;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::103:46 {
+                description "eBGP ACE-CDN 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::103:59 {
+                description "eBGP ACE-CDN 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::103:70 {
+                description "eBGP ACE-CDN 3";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::206 {
+                description "eBGP ACE-CDN 4";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-AS4229-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 4229;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.219 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 6000;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-AS4229-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 4229;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::219 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group PCH-AS42-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 42;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.42 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 5000;
+                        }
+                    }
+                }
+            }
+        }
+        group PCH-AS42-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 42;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::42 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group AKAMAI-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 20940;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.103.2 {
+                description "eBGP AKAMAI 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.77 {
+                description "eBGP AKAMAI 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.154 {
+                description "eBGP AKAMAI 3";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.210 {
+                description "eBGP AKAMAI 4";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.211 {
+                description "eBGP AKAMAI 5";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group AKAMAI-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 20940;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::103:2 {
+                description "eBGP AKAMAI 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::77 {
+                description "eBGP AKAMAI 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::154 {
+                description "eBGP AKAMAI 3";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::210 {
+                description "eBGP AKAMAI 4";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::211 {
+                description "eBGP AKAMAI 5";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group AMAZON-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 16509;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.36 {
+                description "eBGP AMAZON 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 5000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.192 {
+                description "eBGP AMAZON 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 5000;
+                        }
+                    }
+                }
+            }
+        }
+        group AMAZON-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 16509;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::192 {
+                description "eBGP AMAZON 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::36 {
+                description "eBGP AMAZON 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group Innovative-Extremist-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 59238;
+            local-as 153087;
+            neighbor 103.16.102.99 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Innovative-Extremist-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 59238;
+            local-as 153087;
+            neighbor 2001:de8:12:100::99 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group NETFLIX-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 2906;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.86 {
+                description "eBGP NETFLIX 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.87 {
+                description "eBGP NETFLIX 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group NETFLIX-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 2906;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::86 {
+                description "eBGP NETFLIX 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::87 {
+                description "eBGP NETFLIX 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Cloudflare-SGIX-v4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 13335;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.229 {
+                description "eBGP Cloudflare 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 7000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.93 {
+                description "eBGP Cloudflare 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 7000;
+                        }
+                    }
+                }
+            }
+        }
+        group Cloudflare-SGIX-v6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 13335;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::93 {
+                description "eBGP NETFLIX 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::229 {
+                description "eBGP NETFLIX 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group DigitalOcean-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 14061;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.103.43 {
+                description "eBGP DigitalOcean-SGIX-IPv4 1";
+            }
+            neighbor 103.16.102.73 {
+                description "eBGP DigitalOcean-SGIX-IPv4 2";
+            }
+        }
+        group DigitalOcean-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 14061;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::103:43 {
+                description "eBGP DigitalOcean-SGIX-IPv6 1";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2001:de8:12:100::73 {
+                description "eBGP DigitalOcean-SGIX-IPv6 2";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group CatoNetwork-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 13150;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.131 {
+                description "eBGP Cato Network";
+            }
+        }
+        group Apple-Inc-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 714;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.114 {
+                description "eBGP Apple-Inc 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.118 {
+                description "eBGP Apple-Inc 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group Apple-Inc-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 714;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::114 {
+                description "eBGP Apple-Inc 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::118 {
+                description "eBGP Apple-Inc 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Google-LLC-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 15169;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.188 {
+                description "eBGP Google-LLC-SGIX-IPv4 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 15000;
+                        }
+                    }
+                }
+                authentication-key "$9$hmdreMg4ZqmTVwjqmfn6SylKMXVb2oZjtuML7V2gTzF3Ct0BISlK"; ## SECRET-DATA
+            }
+        }
+        group Google-LLC-SGIX-Group2-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 15169;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.64 {
+                description "eBGP  Google-LLC-SGIX-IPv4 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 15000;
+                        }
+                    }
+                }
+                authentication-key "$9$GZikmpu1reW69hrev7NDjHqmT6/t01hwYm5z6tpWLXxVw24aDHq"; ## SECRET-DATA
+            }
+        }
+        group Google-LLC-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 15169;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::188 {
+                description "eBGP Google-LLC-SGIX-IPv6 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 10000;
+                        }
+                    }
+                }
+                authentication-key "$9$hNRreMg4ZqmTVwjqmfn6SylKMXVb2oZjtuML7V2gTzF3Ct0BISlK"; ## SECRET-DATA
+            }
+        }
+        group Google-LLC-SGIX-Group2-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import [ IN-CONTENT-SGIX-IPv6 Localpref ];
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 15169;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::64 {
+                description "eBGP Google-LLC-SGIX-IPv6 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 10000;
+                        }
+                    }
+                }
+                authentication-key "$9$L14Ndwkqf69pGDz69A1Ix7-VwgGUH.fzSrw2oGHkp0OBhSlKMx-V"; ## SECRET-DATA
+            }
+        }
+        group Huawei-Cloud-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 136907;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.113 {
+                description "eBGP Huawei-Cloud-SGIX-IPv4 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.111 {
+                description "eBGP Huawei-Cloud-SGIX-IPv4";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Huawei-Cloud-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 136907;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::113 {
+                description "eBGP Huawei-Cloud-SGIX-IPv6 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::111 {
+                description "eBGP Huawei-Cloud-SGIX-IPv6 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Yahoo-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 10310;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.37 {
+                description "eBGP Yahoo!-SGIX-IPv4 1";
+                family inet {
+                    unicast;
+                }
+            }
+            neighbor 103.16.102.105 {
+                description "eBGP Yahoo!-SGIX-IPv4 2";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group Yahoo-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 10310;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::37 {
+                description "eBGP Yahoo!-SGIX-IPv6 1";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2001:de8:12:100::105 {
+                description "eBGP Yahoo!-SGIX-IPv6 2";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group Valve-Corporation-Steam-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 32590;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.98 {
+                description "eBGP Valve-Corporation 1";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.119 {
+                description "eBGP Valve-Corporation 2";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group Valve-Corporation-Steam-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 32590;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::98 {
+                description "eBGP Valve-Corporation 1";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::119 {
+                description "eBGP Valve-Corporation 2";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group META-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 32934;
+            local-as 153087;
+            multipath;
+            neighbor 103.16.102.107 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 103.16.102.110 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group META-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 32934;
+            local-as 153087;
+            multipath;
+            neighbor 2001:de8:12:100::107 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+            neighbor 2001:de8:12:100::110 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group i3D-net-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 49544;
+            local-as 153087;
+            neighbor 103.16.102.158 {
+                description "eBGP i3D-net-SGIX-IPv4";
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group i3D-net-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 49544;
+            local-as 153087;
+            neighbor 2001:de8:12:100::158 {
+                description "eBGP i3D-net-SGIX-IPv6";
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group Dropbox-SGIX-IPv4 {
+            type external;
+            local-address 103.16.103.57;
+            import IN-CONTENT-SGIX-IPv4;
+            export OUT-CONTENT-SGIX-IPv4;
+            peer-as 19679;
+            local-as 153087;
+            neighbor 103.16.102.115 {
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group Dropbox-SGIX-IPv6 {
+            type external;
+            local-address 2001:de8:12:100::103:57;
+            import IN-CONTENT-SGIX-IPv6;
+            export OUT-CONTENT-SGIX-IPv6;
+            peer-as 19679;
+            local-as 153087;
+            neighbor 2001:de8:12:100::115 {
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-OpenIXP-v4 {
+            type external;
+            local-address 218.100.36.204;
+            import IN-OpenIXP-IPv4;
+            export OUT-OpenIXP-IPv4;
+            peer-as 7717;
+            local-as 153087;
+            neighbor 218.100.36.2 {
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-OpenIXP-v6 {
+            type external;
+            local-address 2001:7fa:f::23c;
+            import IN-OpenIXP-IPv6;
+            export OUT-OpenIXP-IPv6;
+            peer-as 7717;
+            local-as 153087;
+            neighbor 2001:7fa:f::1 {
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group PCH-AS42-OpenIXP-IPv4 {
+            type external;
+            local-address 218.100.36.204;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 42;
+            local-as 153087;
+            neighbor 218.100.36.96 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group PCH-AS42-OpenIXP-IPv6 {
+            type external;
+            local-address 2001:7fa:f::23c;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 42;
+            local-as 153087;
+            neighbor 2001:7fa:f::1d0 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        inactive: group PCH-AS3856-OpenIXP-IPv4 {
+            type external;
+            local-address 218.100.36.204;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 23456;
+            local-as 153087;
+            neighbor 218.100.36.109 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        inactive: group PCH-AS3856-OpenIXP-IPv6 {
+            type external;
+            local-address 2001:7fa:f::23c;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 23456;
+            local-as 153087;
+            neighbor 2001:7fa:f::1dd {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-OpenIXP-IPv4 {
+            type external;
+            local-address 218.100.36.204;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 218.100.36.86 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-OpenIXP-IPv6 {
+            type external;
+            local-address 2001:7fa:f::23c;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 2001:7fa:f::1c7 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group ALIBABA-CDN-OpenIXP-IPv4 {
+            type external;
+            local-address 218.100.36.204;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 24429;
+            local-as 153087;
+            neighbor 218.100.36.250 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        inactive: group RS-CENTRO-IX-IPv4 {
+            type external;
+            local-address 103.138.70.85;
+            import IN-CENTRO-IX-IPv4;
+            export OUT-CENTRO-IX-IPv4;
+            peer-as 138884;
+            local-as 153087;
+            neighbor 103.138.70.97 {
+                description "eBGP CENTRO-IX-IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        inactive: group RS-CENTRO-IX-IPv6 {
+            type external;
+            local-address 2404:ce40:3::23;
+            import IN-CENTRO-IX-IPv6;
+            export OUT-CENTRO-IX-IPv6;
+            peer-as 138884;
+            local-as 153087;
+            neighbor 2404:ce40:3::1 {
+                description "eBGP CENTRO-IX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CXC-IPv4;
+            export OUT-CXC-IPv4;
+            peer-as 133339;
+            local-as 153087;
+            multipath;
+            neighbor 103.225.173.1 {
+                description "eBGP CXC-IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+            neighbor 103.225.173.129 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 20000;
+                        }
+                    }
+                }
+            }
+        }
+        group RS-CXC-IPv6 {
+            type external;
+            local-address 2400:9c80:0:173::1530:87;
+            import IN-CXC-IPv6;
+            export OUT-CXC-IPv6;
+            peer-as 133339;
+            local-as 153087;
+            multipath;
+            neighbor 2400:9c80:0:173:0:1333:39:1 {
+                description "eBGP CXC-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+            neighbor 2400:9c80:0:173:0:1333:39:2 {
+                description "eBGP CXC-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group SG.GS-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 103.225.173.210 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group SG.GS-CXC-IPv6 {
+            type external;
+            local-address 2400:9c80:0:173::1530:87;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 24482;
+            local-as 153087;
+            neighbor 2400:9c80:0:173::2448:2 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 103.225.173.88 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-CXC-IPv6 {
+            type external;
+            local-address 2400:9c80:0:173::1530:87;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 2400:9c80:0:173::139:341 {
+                description "eBGP CXC-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group Akamai-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 103.225.173.225 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Akamai-CXC-IPv6 {
+            type external;
+            local-address 2400:9c80:0:173::1530:87;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 20940;
+            local-as 153087;
+            neighbor 2400:9c80:0:173::209:40 {
+                description "eBGP CXC-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group WideHostMedia-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 139995;
+            local-as 153087;
+            neighbor 103.225.173.198 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group ByteDance-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 396986;
+            local-as 153087;
+            neighbor 103.225.173.36 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ByteDance-CXC-IPv6 {
+            type external;
+            local-address 2400:9c80:0:173::1530:87;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 396986;
+            local-as 153087;
+            neighbor 2400:9c80:0:173::396:986 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 500;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-Inc-CXC-IPv4 {
+            type external;
+            local-address 103.225.173.180;
+            import IN-CONTENT-Domestic-IPv4;
+            export OUT-CONTENT-Domestic-IPv4;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 103.225.173.155 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group Zenlayer-Inc-CXC-IPv6 {
+            type external;
+            local-address 2400:9c80:0:173::1530:87;
+            import IN-CONTENT-Domestic-IPv6;
+            export OUT-CONTENT-Domestic-IPv6;
+            peer-as 21859;
+            local-as 153087;
+            neighbor 2400:9c80:0:173::2185:9 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 100;
+                        }
+                    }
+                }
+            }
+        }
+        group RS1-ODIX-IPv4 {
+            type external;
+            local-address 218.100.74.92;
+            import IN-ODIX-IPv4;
+            export OUT-ODIX-IPv4;
+            peer-as 55659;
+            local-as 153087;
+            neighbor 218.100.74.1 {
+                description "eBGP ODIX-IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS2-ODIX-IPv6 {
+            type external;
+            local-address 2403:1a00::92;
+            import IN-ODIX-IPv6;
+            export OUT-ODIX-IPv6;
+            peer-as 55659;
+            local-as 153087;
+            neighbor 2403:1a00::1 {
+                description "eBGP ODIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group RS3-ODIX-IPv4 {
+            type external;
+            local-address 218.100.74.92;
+            import IN-ODIX-IPv4;
+            export OUT-ODIX-IPv4;
+            peer-as 55659;
+            local-as 153087;
+            neighbor 218.100.74.200 {
+                description "eBGP ODIX-IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS4-ODIX-IPv6 {
+            type external;
+            local-address 2403:1a00::92;
+            import IN-ODIX-IPv6;
+            export OUT-ODIX-IPv6;
+            peer-as 55659;
+            local-as 153087;
+            neighbor 2403:1a00::99 {
+                description "eBGP ODIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+        group ACE-CDN-ODIX-IPv4 {
+            type external;
+            local-address 218.100.74.92;
+            import IN-CDN-Domestic-IPv4;
+            export OUT-CDN-Domestic-IPv4;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 218.100.74.77 {
+                family inet {
+                    unicast {
+                        prefix-limit {
+                            maximum 2000;
+                        }
+                    }
+                }
+            }
+        }
+        group ACE-CDN-ODIX-v6 {
+            type external;
+            local-address 2403:1a00::92;
+            import IN-CDN-Domestic-IPv6;
+            export OUT-CDN-Domestic-IPv6;
+            peer-as 139341;
+            local-as 153087;
+            neighbor 2403:1a00::77 {
+                family inet6 {
+                    unicast {
+                        prefix-limit {
+                            maximum 1000;
+                        }
+                    }
+                }
+            }
+        }
+        group ABINAWA-IPv4 {
+            type external;
+            local-address 10.100.100.66;
+            import IN-ABINAWA-IPv4;
+            export OUT-ABINAWA-IPv4;
+            peer-as 138077;
+            local-as 153087;
+            neighbor 10.100.100.65 {
+                description "eBGP ABINAWA-IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-ArthavaIX-IPv4 {
+            type external;
+            local-address 166.0.202.29;
+            import IN-ArthavaIX-IPv4;
+            export OUT-ArthavaIX-IPv4;
+            peer-as 150249;
+            local-as 153087;
+            neighbor 166.0.202.2 {
+                description "eBGP ArthavaIX-IPv4";
+                family inet {
+                    unicast;
+                }
+            }
+        }
+        group RS-ArthavaIX-IPv6 {
+            type external;
+            local-address 2a06:9f44:123::153:87;
+            import IN-ArthavaIX-IPv6;
+            export OUT-ArthavaIX-IPv6;
+            peer-as 150249;
+            local-as 153087;
+            neighbor 2a06:9f44:123::150:249 {
+                description "eBGP ArthavaIX-IPv6";
+                family inet6 {
+                    unicast;
+                }
+            }
+        }
+    }
+}
+policy-options {
+    prefix-list TPN-Prefixv4-UpStream {
+        160.25.222.0/24;
+        160.25.223.0/24;
+    }
+    prefix-list TPN-Prefixv6-UpStream {
+        2404:97c0:200::/40;
+        2404:97c0:3100::/40;
+        2404:97c0:9700::/40;
+        2404:97c0:9800::/40;
+    }
+    prefix-list TPN-Prefixv4-Domestic {
+        160.25.222.0/24;
+        160.25.223.0/24;
+    }
+    prefix-list TPN-Prefixv6-Domestic {
+        2404:97c0:200::/40;
+        2404:97c0:3100::/40;
+        2404:97c0:9700::/40;
+        2404:97c0:9800::/40;
+    }
+    prefix-list TPN-Prefixv4-sgix {
+        160.25.222.0/24;
+        160.25.223.0/24;
+    }
+    prefix-list TPN-Prefixv6-sgix {
+        2404:97c0:200::/40;
+        2404:97c0:3100::/40;
+        2404:97c0:9700::/40;
+        2404:97c0:9800::/40;
+    }
+    prefix-list TPN-Prefixv4-sgix-CDN/CONTENT {
+        160.25.222.0/24;
+        160.25.223.0/24;
+    }
+    prefix-list TPN-Prefixv6-sgix-CDN/CONTENT {
+        2404:97c0:200::/40;
+        2404:97c0:3100::/40;
+        2404:97c0:9700::/40;
+        2404:97c0:9800::/40;
+    }
+    prefix-list CORE-TO-RR-IPv4 {
+        160.25.222.0/24;
+        160.25.223.0/24;
+    }
+    prefix-list CORE-TO-RR-IPv6 {
+        2404:97c0:200::/40;
+        2404:97c0:3100::/40;
+        2404:97c0:9700::/40;
+        2404:97c0:9800::/40;
+    }
+    prefix-list BGP-NEIGHBORS-DYNAMIC {
+        apply-path "protocols bgp group <*> neighbor <*>";
+    }
+    prefix-list ALLOW-SSH-V4 {
+        10.0.0.0/8;
+        103.136.162.0/24;
+        103.136.163.0/24;
+        160.25.222.0/24;
+        160.25.223.0/24;
+        172.16.0.0/12;
+        192.168.0.0/16;
+    }
+    prefix-list ALLOW-SSH-V6 {
+        2404:97c0::/32;
+    }
+    prefix-list BGP-NEIGHBORS-STATIC-V4 {
+        103.16.102.10/32;
+        103.16.102.12/32;
+        103.16.102.13/32;
+        103.225.173.1/32;
+        103.225.173.129/32;
+        119.11.185.207/32;
+        185.230.223.51/32;
+    }
+    prefix-list BGP-NEIGHBORS-STATIC-V6 {
+        2001:de8:12:100::10/128;
+        2001:de8:12:100::12/128;
+        2001:de8:12:100::13/128;
+        2001:de8:12:100::30/128;
+        2400:9c80:0:173:0:1333:39:1/128;
+        2400:9c80:0:173:0:1333:39:2/128;
+    }
+    policy-statement BOGON-FILTER-v4 {
+        term BOGON-V4 {
+            from {
+                route-filter 0.0.0.0/8 orlonger;
+                route-filter 10.0.0.0/8 orlonger;
+                route-filter 100.64.0.0/10 orlonger;
+                route-filter 127.0.0.0/8 orlonger;
+                route-filter 169.254.0.0/16 orlonger;
+                route-filter 172.16.0.0/12 orlonger;
+                route-filter 192.0.0.0/24 orlonger;
+                route-filter 192.0.2.0/24 orlonger;
+                route-filter 192.88.99.0/24 orlonger;
+                route-filter 192.168.0.0/16 orlonger;
+                route-filter 198.18.0.0/15 orlonger;
+                route-filter 198.51.100.0/24 orlonger;
+                route-filter 203.0.113.0/24 orlonger;
+                route-filter 224.0.0.0/4 orlonger;
+                route-filter 240.0.0.0/4 orlonger;
+            }
+            then reject;
+        }
+    }
+    policy-statement BOGON-FILTER-v6 {
+        term BOGON-V6 {
+            from {
+                route-filter ::/128 orlonger;
+                route-filter ::1/128 orlonger;
+                route-filter ::ffff:0.0.0.0/96 orlonger;
+                route-filter 100::/64 orlonger;
+                route-filter 2001:db8::/32 orlonger;
+                route-filter 2001:10::/28 orlonger;
+                route-filter 3ffe::/16 orlonger;
+                route-filter fc00::/7 orlonger;
+                route-filter fe80::/10 orlonger;
+                route-filter fec0::/10 orlonger;
+                route-filter ff00::/8 orlonger;
+                route-filter 2002::/16 orlonger;
+            }
+            then reject;
+        }
+    }
+    policy-statement Damping_Domestic {
+        term 1 {
+            then {
+                damping eBGPTIDAKSTABIL;
+                accept;
+            }
+        }
+    }
+    policy-statement IN-ABINAWA-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 180;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-AIX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 170;
+                damping eBGPTIDAKSTABIL;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-AIX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 170;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-ArthavaIX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 180;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-ArthavaIX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 180;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CDN-Domestic-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 180;
+                damping eBGPTIDAKSTABIL;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CDN-Domestic-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 180;
+                damping eBGPTIDAKSTABIL;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CDN-Domestic-SGIX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CDN-Domestic-SGIX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CENTRO-IX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CENTRO-IX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CONTENT-Domestic-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 180;
+                damping eBGPTIDAKSTABIL;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CONTENT-Domestic-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 180;
+                damping eBGPTIDAKSTABIL;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CONTENT-SGIX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CONTENT-SGIX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CXC-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term FIX-NEXTHOP {
+            from neighbor 103.225.173.1;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-CXC-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-HSP-IPv4 {
+        term ASHSP {
+            from {
+                as-path ASHSP;
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 190;
+                accept;
+            }
+        }
+        term AS-PATH {
+            from {
+                as-path-group HSP;
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 190;
+                accept;
+            }
+        }
+        term Google {
+            from as-path Google;
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 130;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-HSP-IPv6 {
+        term ASHSP {
+            from {
+                as-path ASHSP;
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 190;
+                accept;
+            }
+        }
+        term AS-PATH {
+            from {
+                as-path-group HSP;
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 200;
+                accept;
+            }
+        }
+        term Google {
+            from as-path Google;
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 130;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-IIX-JKT-IPv4 {
+        term AS-PATH-GROUP {
+            from as-path-group IIX-JKT-v4/v6;
+            then {
+                local-preference 190;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 170;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-IIX-JKT-IPv6 {
+        term AS-PATH-GROUP {
+            from as-path-group IIX-JKT-v4/v6;
+            then {
+                local-preference 190;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 170;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-JKTIX-IPv4 {
+        term AS-PATH {
+            from {
+                as-path AS23693;
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 200;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 170;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-JKTIX-IPv6 {
+        term AS-PATH {
+            from {
+                as-path AS23693;
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 200;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 170;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-LA-IPv4 {
+        term ASLA {
+            from {
+                as-path ASLA;
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 200;
+                accept;
+            }
+        }
+        inactive: term Google {
+            from as-path Google;
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        term ASKOMDIGI {
+            from {
+                as-path [ ASKOMDIGI ASPAJAK58476 ];
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 190;
+                accept;
+            }
+        }
+        inactive: term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 130;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-LA-IPv6 {
+        term ASHSP {
+            from {
+                as-path ASLA;
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 200;
+                accept;
+            }
+        }
+        inactive: term Google {
+            from as-path Google;
+            then {
+                local-preference 150;
+                accept;
+            }
+        }
+        inactive: term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 130;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-ODIX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-ODIX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-OpenIXP-IPv4 {
+        term AS55656 {
+            from as-path AS133826;
+            then {
+                local-preference 200;
+                accept;
+            }
+        }
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-OpenIXP-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 160;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-RORR-JKT-IPv4 {
+        term TPN-PrefixIPv4 {
+            from {
+                route-filter 160.25.222.0/24 prefix-length-range /24-/32;
+                route-filter 160.25.223.0/24 prefix-length-range /24-/32;
+            }
+            then {
+                local-preference 210;
+                accept;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+    }
+    policy-statement IN-RORR-JKT-IPv6 {
+        term TPN-PrefixIPv6 {
+            from {
+                route-filter 2404:97c0:3100:9000::/52 prefix-length-range /52-/126;
+                route-filter 2404:97c0:3100::/40 prefix-length-range /40-/52;
+                route-filter 2404:97c0:9700::/40 prefix-length-range /40-/52;
+                route-filter 2404:97c0:200::/40 prefix-length-range /40-/52;
+                route-filter 2404:97c0:221:1000::/52 prefix-length-range /52-/126;
+                route-filter 2404:97c0:234::/52 prefix-length-range /52-/127;
+                route-filter 2404:97c0:222::/52 prefix-length-range /52-/127;
+            }
+            then {
+                local-preference 210;
+                accept;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+    }
+    policy-statement IN-RORR-PLG-IPv4 {
+        term TPN-PrefixIPv4 {
+            from {
+                route-filter 160.25.222.0/24 prefix-length-range /24-/32;
+                route-filter 160.25.223.0/24 prefix-length-range /24-/32;
+            }
+            then {
+                local-preference 210;
+                accept;
+            }
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+    }
+    policy-statement IN-RORR-PLG-IPv6 {
+        term TPN-PrefixIPv6 {
+            from {
+                route-filter 2404:97c0:3100::/40 prefix-length-range /40-/64;
+                route-filter 2404:97c0:9700::/40 prefix-length-range /40-/64;
+                route-filter 2404:97c0:3100:9000::/52 prefix-length-range /52-/126;
+                route-filter 2404:97c0:200::/40 prefix-length-range /40-/127;
+            }
+            then {
+                local-preference 210;
+                accept;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+    }
+    policy-statement IN-SGIX-IPv4 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                local-preference 140;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter 0.0.0.0/0 prefix-length-range /8-/24;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement IN-SGIX-IPv6 {
+        term RPKI-Valid/Unknown {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                local-preference 140;
+                accept;
+            }
+        }
+        term RPKI-Invalid {
+            from {
+                route-filter ::/0 prefix-length-range /32-/64;
+            }
+            then {
+                validation-state invalid;
+                reject;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term REJECT-ALL-ELSE {
+            then reject;
+        }
+    }
+    policy-statement Localpref {
+        term preference {
+            then {
+                local-preference 145;
+                accept;
+            }
+        }
+    }
+    policy-statement OUT-ABINAWA-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-AIX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-AIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-ArthavaIX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-ArthavaIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CDN-Domestic-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CDN-Domestic-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CDN-Domestic-SGIX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-sgix-CDN/CONTENT;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CDN-Domestic-SGIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-sgix-CDN/CONTENT;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CENTRO-IX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CENTRO-IX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CONTENT-Domestic-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CONTENT-Domestic-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CONTENT-SGIX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-sgix-CDN/CONTENT;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CONTENT-SGIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-sgix-CDN/CONTENT;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CXC-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-CXC-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-HSP-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-UpStream;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-HSP-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-UpStream;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll-TPNv6 {
+            then reject;
+        }
+    }
+    policy-statement OUT-IIX-JKT-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-IIX-JKT-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-JKTIX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-JKTIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-LA-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-UpStream;
+            }
+            then {
+                as-path-prepend "153087 153087 153087 153087 153087 153087";
+                accept;
+            }
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-LA-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-UpStream;
+            }
+            then {
+                as-path-prepend "153087 153087 153087 153087 153087 153087";
+                accept;
+            }
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll-TPNv6 {
+            then reject;
+        }
+    }
+    policy-statement OUT-ODIX-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-ODIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-OpenIXP-IPv4 {
+        term Prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-Domestic;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-OpenIXP-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-Domestic;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-RORR-JKT-IPv4 {
+        term TPN-PrefixIPv4 {
+            from {
+                route-filter 160.25.222.0/24 prefix-length-range /24-/32;
+                route-filter 160.25.223.0/24 prefix-length-range /24-/32;
+            }
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term eBGP {
+            from route-type external;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        inactive: term iBGP {
+            from route-type internal;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term direct {
+            from protocol [ direct static ];
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-RORR-JKT-IPv6 {
+        term TPN-PrefixIPv4 {
+            from {
+                prefix-list CORE-TO-RR-IPv6;
+            }
+            then accept;
+        }
+        term eBGP {
+            from route-type external;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term iBGP {
+            from route-type internal;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term direct {
+            from protocol [ direct static ];
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-RORR-PLG-IPv4 {
+        term TPN-PrefixIPv4 {
+            from {
+                route-filter 160.25.222.0/24 prefix-length-range /24-/32;
+                route-filter 160.25.223.0/24 prefix-length-range /24-/32;
+            }
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term eBGP {
+            from route-type external;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term iBGP {
+            from route-type internal;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term direct {
+            from protocol [ direct static ];
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-RORR-PLG-IPv6 {
+        term TPN-PrefixIPv4 {
+            from {
+                prefix-list CORE-TO-RR-IPv6;
+            }
+            then accept;
+        }
+        term eBGP {
+            from route-type external;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term iBGP {
+            from route-type internal;
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term direct {
+            from protocol [ direct static ];
+            then {
+                next-hop self;
+                accept;
+            }
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-SGIX-IPv4 {
+        term prefix-TPNv4 {
+            from {
+                prefix-list TPN-Prefixv4-sgix;
+            }
+            then accept;
+        }
+        term COMM-MEMBER {
+            from community FROM-INTEGRA;
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v4;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement OUT-SGIX-IPv6 {
+        term Prefix-TPNv6 {
+            from {
+                prefix-list TPN-Prefixv6-sgix;
+            }
+            then accept;
+        }
+        term BOGON {
+            from policy BOGON-FILTER-v6;
+            then reject;
+        }
+        term NotAll {
+            then reject;
+        }
+    }
+    policy-statement REDISTRIBUTE-BGP {
+        term RDS-BGP {
+            from protocol bgp;
+            then accept;
+        }
+    }
+    policy-statement REDISTRIBUTE-CONNECTED {
+        term RDS-CONNECTED {
+            from protocol direct;
+            then accept;
+        }
+    }
+    policy-statement REDISTRIBUTE-STATIC {
+        term RDS-STATIC {
+            from protocol static;
+            then accept;
+        }
+    }
+    policy-statement RPKI-VALIDATION {
+        term RPKI-Valid {
+            from validation-database valid;
+            then accept;
+        }
+        term RPKI-Invalid {
+            from validation-database invalid;
+            then reject;
+        }
+        term RPKI-Unknown {
+            from validation-database unknown;
+            then accept;
+        }
+    }
+    policy-statement RTBH {
+        term RTBH {
+            then {
+                community add RTBH;
+                next-hop discard;
+                accept;
+            }
+        }
+    }
+    policy-statement RTBH-Reject-All {
+        then reject;
+    }
+    community AKAMAIv4 members 65000:203;
+    community ArthavaIXv4 members 65000:1005;
+    community CENTROv4 members 65000:1004;
+    community FROM-INTEGRA members 63087:100;
+    community GOOGLEv4 members 65000:201;
+    community HSPv4 members 65000:1000;
+    community IIX-APJIIv4 members 65000:1003;
+    community METAv4 members 65000:202;
+    community NTTv4 members 65000:1002;
+    community OpenIXPv4 members 65000:1003;
+    community RTBH members [ 65535:666 65535:65281 ];
+    as-path AS150249 ".* 150249 .*";
+    as-path as63859 ".*63859$";
+    as-path AS174 ".* 174 .*";
+    as-path AS1299 ".* 1299 .*";
+    as-path MVNET ".* 64315 .*";
+    as-path Google ".*15169$";
+    as-path ASHSP "^138840$";
+    as-path ASLA "^4800$";
+    as-path ASKOMDIGI ".*132634$";
+    as-path BCA ".*17450$";
+    as-path AS133826 ".*133826$";
+    as-path AS23693 ".*23693$";
+    as-path AS17922INDOSAT .*17922.*;
+    as-path ASPAJAK58476 ".*58476$";
+    as-path AScloudgoogle ".*396982$";
+    as-path-group WEBlEMOT {
+        as-path cctv-bpsdm ".*55656$";
+    }
+    as-path-group bogon-asns {
+        as-path zero ".* 0 .*";
+        as-path as_trans ".* 23456 .*";
+        as-path examples1 ".* [64496-64511] .*";
+        as-path examples2 ".* [65536-65551] .*";
+        as-path reserved1 ".* [64512-65534] .*";
+        as-path reserved2 ".* [4200000000-4294967294] .*";
+        as-path last16 ".* 65535 .*";
+        as-path last32 ".* 4294967295 .*";
+        as-path iana-reserved ".* [65552-131071] .*";
+    }
+    as-path-group HSP {
+        as-path AMAZONAES .*14618.*;
+        inactive: as-path INDOSAT .*4761.*;
+    }
+    as-path-group IIX-JKT-v4/v6 {
+        as-path CBN ".*135478$";
+        as-path Transportation-ID ".*55656$";
+    }
+    damping eBGPTIDAKSTABIL {
+        half-life 15;
+        reuse 750;
+        suppress 3000;
+        max-suppress 60;
+    }
+    damping dry {
+        disable;
+    }
+}
+firewall {
+    family inet {
+        filter PROTECT-ROUTING-ENGINE-INET4 {
+            term ALLOW-ICMP {
+                from {
+                    protocol icmp;
+                }
+                then accept;
+            }
+            term ALLOW-SSH {
+                from {
+                    prefix-list {
+                        ALLOW-SSH-V4;
+                    }
+                    protocol tcp;
+                    port 6122;
+                }
+                then accept;
+            }
+            term ALLOW-SNMP {
+                from {
+                    address {
+                        160.25.223.15/32;
+                        160.25.222.210/32;
+                    }
+                    protocol udp;
+                    destination-port 161;
+                }
+                then accept;
+            }
+            term ALLOW-BGP-STATIC {
+                from {
+                    address {
+                        103.16.102.10/32;
+                        103.16.102.12/32;
+                        103.16.102.13/32;
+                        103.225.173.1/32;
+                        103.225.173.129/32;
+                        119.11.185.207/32;
+                        185.230.223.51/32;
+                    }
+                    inactive: interface xe-0/1/3.1;
+                }
+                then accept;
+            }
+            term ALLOW-BGP-DYNAMIC {
+                from {
+                    source-prefix-list {
+                        BGP-NEIGHBORS-DYNAMIC;
+                    }
+                    protocol tcp;
+                    destination-port bgp;
+                }
+                then accept;
+            }
+            term ALLOW-BFD {
+                from {
+                    protocol udp;
+                    destination-port [ 3784 4784 ];
+                }
+                then accept;
+            }
+            term ALLOW-IKE {
+                from {
+                    protocol udp;
+                    port [ 500 4500 ];
+                }
+                then accept;
+            }
+            term ALLOW-IPSEC {
+                from {
+                    protocol [ esp ah ];
+                }
+                then accept;
+            }
+            term ALLOW-VALIDATION {
+                from {
+                    address {
+                        160.25.222.6/32;
+                    }
+                    port 3323;
+                }
+                then accept;
+            }
+            term ALLOW-BMP {
+                from {
+                    address {
+                        160.25.223.5/32;
+                        160.25.222.169/32;
+                    }
+                    port 5000;
+                }
+                then accept;
+            }
+            term DENY-BGP-NOISE {
+                from {
+                    address {
+                        103.16.102.43/32;
+                    }
+                    protocol tcp;
+                    destination-port bgp;
+                }
+                then {
+                    discard;
+                }
+            }
+            term DENY-ALL-ELSE {
+                then {
+                    syslog;
+                    discard;
+                }
+            }
+        }
+    }
+    family inet6 {
+        filter PROTECT-ROUTING-ENGINE-INET6 {
+            term ALLOW-SSH {
+                from {
+                    source-prefix-list {
+                        ALLOW-SSH-V6;
+                    }
+                    payload-protocol tcp;
+                    destination-port [ ssh netbios-ssn ];
+                }
+                then accept;
+            }
+            term ALLOW-BGP-DYNAMIC {
+                from {
+                    source-prefix-list {
+                        BGP-NEIGHBORS-DYNAMIC;
+                    }
+                    payload-protocol tcp;
+                    destination-port bgp;
+                }
+                then accept;
+            }
+            term ALLOW-BGP-STATIC {
+                from {
+                    address {
+                        2001:de8:12:100::10/128;
+                        2001:de8:12:100::12/128;
+                        2001:de8:12:100::13/128;
+                        2400:9c80:0:173:0:1333:39:1/128;
+                        2400:9c80:0:173:0:1333:39:2/128;
+                        2001:de8:12:100::30/128;
+                        2001:7fa:2:5::9d/128;
+                        2001:7fa:2:5::125/128;
+                    }
+                }
+                then accept;
+            }
+            term ALLOW-VALIDATION {
+                from {
+                    address {
+                        2404:97c0:221:1000::2/128;
+                    }
+                    port 3323;
+                }
+                then accept;
+            }
+            term DENY-BGP-NOISE {
+                from {
+                    payload-protocol tcp;
+                    destination-port bgp;
+                }
+                then discard;
+            }
+            term ALLOW-MLD-LOCAL {
+                from {
+                    next-header 58;
+                    icmp-type [ 130 131 132 143 ];
+                }
+                then {
+                    syslog;
+                    accept;
+                }
+            }
+            term DENNY-MLD {
+                from {
+                    source-address {
+                        ::/128;
+                    }
+                }
+                then {
+                    syslog;
+                    discard;
+                }
+            }
+            term ALLOW-ICMP {
+                from {
+                    payload-protocol icmp6;
+                }
+                then accept;
+            }
+            term DENY-ALL-ELSE {
+                then {
+                    syslog;
+                    discard;
+                }
+            }
+        }
+    }
+}

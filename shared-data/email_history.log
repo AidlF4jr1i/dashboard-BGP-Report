@@ -1,0 +1,20 @@
+[2025-12-13 04:00:28] [SUCCESS] [Update-Peer] Sent to: AS32934 (Meta | Facebook, Instagram, WhatsApp, Messenger, Workplace) | Recipient: ajiaidil6@gmail.com
+[2025-12-13 04:00:37] [SUCCESS] [New-Peer] Sent to: AS33353 (Sony Interactive Entertainment | Sony, SIE, SBS, PlayStation) | Recipient: ajiaidil6@gmail.com
+[2025-12-15 02:35:07] [SUCCESS] [Update-Peer] Sent to: AS32934 (Meta | Facebook, Instagram, WhatsApp, Messenger, Workplace) | Recipient: ajiaidil6@gmail.com
+[2025-12-15 02:35:22] [SUCCESS] [New-Peer] Sent to: AS132203 (Tencent Global | QQ/Wechat) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:00:25] [SUCCESS] [EXPANSION] Sent to AS139341 (ACE CDN | Tencent Global CDN Platform - EdgeONE) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:01:24] [SUCCESS] [NEW-PEER] Sent to AS42473 (Anexia | Anexia World Wide Cloud) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:32] [SUCCESS] [EXPANSION] Sent to AS138077 (Abhinawa Sumberdaya Asia - AS138077 ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:32] [SUCCESS] [EXPANSION] Sent to AS138077 (Abhinawa Sumberdaya Asia - AS138077 ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:32] [SUCCESS] [EXPANSION] Sent to AS138077 (Abhinawa Sumberdaya Asia - AS138077 ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:32] [SUCCESS] [EXPANSION] Sent to AS138077 (Abhinawa Sumberdaya Asia - AS138077 ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:32] [SUCCESS] [EXPANSION] Sent to AS138077 (Abhinawa Sumberdaya Asia - AS138077 ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:46] [SUCCESS] [NEW-PEER] Sent to AS39572 (ADVANCED HOSTING ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:46] [SUCCESS] [NEW-PEER] Sent to AS39572 (ADVANCED HOSTING ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:46] [SUCCESS] [NEW-PEER] Sent to AS42473 (Anexia ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:47] [SUCCESS] [NEW-PEER] Sent to AS42473 (Anexia ) | Recipient: ajiaidil6@gmail.com
+[2025-12-16 15:48:47] [SUCCESS] [NEW-PEER] Sent to AS42473 (Anexia ) | Recipient: ajiaidil6@gmail.com
+[2025-12-17 02:08:35] [FAILED]  [EXPANSION] Failed to AS138077 (Abhinawa Sumberdaya Asia - AS138077 | idEX) | Err: (535, b'5.7.8 Error: authentication failed: authentication failure')
+[2025-12-17 02:08:51] [FAILED]  [EXPANSION] Failed to AS138077 (Abhinawa Sumberdaya Asia - AS138077 | idEX) | Err: (535, b'5.7.8 Error: authentication failed: authentication failure')
+[2025-12-17 02:18:22] [FAILED]  [NEW-PEER] Failed to AS39572 (ADVANCED HOSTING | ) | Err: (535, b'5.7.8 Error: authentication failed: authentication failure')
+[2025-12-17 07:21:52] [FAILED]  [EXPANSION] Failed to AS45102 (Alibaba | ) | Err: (535, b'5.7.8 Error: authentication failed: authentication failure')

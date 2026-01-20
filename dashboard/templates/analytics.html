@@ -1,0 +1,447 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* Custom Scrollbar Style for Analytics Table */
+    .sla-table-wrapper {
+        max-height: 440px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+    }
+    .sla-table-wrapper thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa; /* Light Gray Header */
+        z-index: 1;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .btn-check:checked + .btn-outline-primary {
+        background-color: #0d6efd;
+        color: white;
+        box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+    }
+    .btn-check:checked + .btn-outline-danger {
+        background-color: #dc3545;
+        color: white;
+        box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2);
+    }
+    /* Animasi blink saat ada data real-time masuk */
+    @keyframes pulse-blue {
+        0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(13, 110, 253, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+    }
+    .update-pulse {
+        animation: pulse-blue 1s infinite;
+    }
+    /* Style untuk badge sinkronisasi */
+    #syncBadge { min-width: 180px; transition: all 0.3s ease; }
+    .extra-small { font-size: 0.7rem; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <h2 class="fw-bold text-dark m-0">Network Analytics</h2>
+        <span class="badge bg-secondary p-2 shadow-sm" id="syncBadge">
+            <i class="fas fa-clock me-1 text-warning"></i> <span id="lastUpdateLabel">UTC Syncing...</span>
+        </span>
+    </div>
+    
+    <div class="d-flex gap-3">
+        <div class="btn-group shadow-sm" role="group" aria-label="Metric Mode">
+            <input type="radio" class="btn-check" name="btnmode" id="modeDown" autocomplete="off" checked onclick="changeMode('down')">
+            <label class="btn btn-outline-danger fw-bold d-flex align-items-center" for="modeDown">
+                <i class="fas fa-chart-line me-2"></i> Incidents
+            </label>
+
+            <input type="radio" class="btn-check" name="btnmode" id="modeFlap" autocomplete="off" onclick="changeMode('flap')">
+            <label class="btn btn-outline-primary fw-bold d-flex align-items-center" for="modeFlap">
+                <i class="fas fa-wave-square me-2"></i> Flapping
+            </label>
+        </div>
+
+        <div class="btn-group shadow-sm" role="group" aria-label="Time Filter">
+            <input type="radio" class="btn-check" name="btnrange" id="btn24h" autocomplete="off" checked onclick="changeRange('24h')">
+            <label class="btn btn-outline-secondary fw-bold" for="btn24h">24h</label>
+
+            <input type="radio" class="btn-check" name="btnrange" id="btn7d" autocomplete="off" onclick="changeRange('7d')">
+            <label class="btn btn-outline-secondary fw-bold" for="btn7d">7d</label>
+
+            <input type="radio" class="btn-check" name="btnrange" id="btn30d" autocomplete="off" onclick="changeRange('30d')">
+            <label class="btn btn-outline-secondary fw-bold" for="btn30d">30d</label>
+
+            <input type="radio" class="btn-check" name="btnrange" id="btn90d" autocomplete="off" onclick="changeRange('90d')">
+            <label class="btn btn-outline-secondary fw-bold" for="btn90d">90d</label>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm h-100 border-0" id="chartCard">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                <h5 class="mb-0 fw-bold text-secondary" id="chartTitle">
+                    <i class="fas fa-chart-bar me-2"></i> Top Peers Down (24h)
+                </h5>
+                <span class="badge bg-light text-dark border px-3 py-2" id="loadingBadge">Ready</span>
+            </div>
+            <div class="card-body">
+                <div style="height: 400px; width: 100%;">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white fw-bold py-3 border-bottom">
+                <i class="fas fa-exclamation-triangle text-danger me-2"></i> Active SLA Breaches
+            </div>
+            <div class="card-body p-2 d-flex flex-column" style="max-height: 500px;">
+                <small class="text-muted d-block mb-3 px-2">
+                    Daftar insiden (Down & Flapping) yang sedang aktif.
+                </small>
+
+                <div class="sla-table-wrapper flex-grow-1">
+                    <div class="p-2">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-warning small">Phase 1 (Warning / 10x Flap)</span>
+                                <span class="badge bg-warning text-dark border border-warning-subtle shadow-sm">{{ phase1|length }}</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle mb-0 border">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="small">ASN</th>
+                                            <th class="small">Since</th>
+                                            <th class="small">Duration</th>
+                                            <th class="small text-center"><i class="fas fa-paper-plane"></i></th>
+                                            <th class="small text-end">Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if phase1 %}
+                                            {% for item in phase1 %}
+                                            <tr>
+                                                <td class="fw-bold small">
+                                                    AS{{ item.asn }}
+                                                    {% if item.is_flapping %}
+                                                        <span class="badge bg-info-subtle text-info border border-info extra-small" style="padding: 1px 3px;">FLAP</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td class="text-muted extra-small" style="font-size: 0.75rem;">{{ item.start }}</td>
+                                                <td class="small fw-bold">{{ item.duration }}</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-link btn-sm p-0 text-primary trigger-manual-alert" 
+                                                            data-asn="{{ item.asn }}" 
+                                                            data-ip="{{ item.remote_ip }}"
+                                                            title="Send Manual Alert">
+                                                        <i class="fas fa-paper-plane"></i>
+                                                    </button>
+                                                </td>
+                                                <td class="text-end">
+                                                    <button class="btn btn-link btn-sm p-0 text-secondary view-peer-detail" 
+                                                            data-asn="{{ item.asn }}" 
+                                                            data-ip="{{ item.remote_ip }}">
+                                                        <i class="fas fa-search"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            <tr><td colspan="5" class="text-muted small text-center py-2 italic">No active Phase 1</td></tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold small" style="color:#fd7e14;">Phase 2 (Persistent 7d+)</span>
+                                <span class="badge shadow-sm" style="background-color:#fd7e14;color:#fff;">{{ phase2|length }}</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle mb-0 border">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="small">ASN</th>
+                                            <th class="small">Since</th>
+                                            <th class="small">Duration</th>
+                                            <th class="small text-center"><i class="fas fa-paper-plane"></i></th>
+                                            <th class="small text-end">Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if phase2 %}
+                                            {% for item in phase2 %}
+                                            <tr>
+                                                <td class="fw-bold small">
+                                                    AS{{ item.asn }}
+                                                    {% if item.is_flapping %}
+                                                        <span class="badge bg-info-subtle text-info border border-info extra-small" style="padding: 1px 3px;">FLAP</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td class="text-muted extra-small" style="font-size: 0.75rem;">{{ item.start }}</td>
+                                                <td class="small fw-bold">{{ item.duration }}</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-link btn-sm p-0 text-primary trigger-manual-alert" 
+                                                            data-asn="{{ item.asn }}" 
+                                                            data-ip="{{ item.remote_ip }}">
+                                                        <i class="fas fa-paper-plane"></i>
+                                                    </button>
+                                                </td>
+                                                <td class="text-end">
+                                                    <button class="btn btn-link btn-sm p-0 text-secondary view-peer-detail" 
+                                                            data-asn="{{ item.asn }}" 
+                                                            data-ip="{{ item.remote_ip }}">
+                                                        <i class="fas fa-search"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            <tr><td colspan="5" class="text-muted small text-center py-2 italic">No active Phase 2</td></tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-danger small">Phase 3 (Critical 14d+)</span>
+                                <span class="badge bg-danger shadow-sm">{{ phase3|length }}</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle mb-0 border">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="small">ASN</th>
+                                            <th class="small">Since</th>
+                                            <th class="small">Duration</th>
+                                            <th class="small text-center"><i class="fas fa-paper-plane"></i></th>
+                                            <th class="small text-end">Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if phase3 %}
+                                            {% for item in phase3 %}
+                                            <tr>
+                                                <td class="fw-bold small">
+                                                    AS{{ item.asn }}
+                                                    {% if item.is_flapping %}
+                                                        <span class="badge bg-info-subtle text-info border border-info extra-small" style="padding: 1px 3px;">FLAP</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td class="text-muted extra-small" style="font-size: 0.75rem;">{{ item.start }}</td>
+                                                <td class="small fw-bold">{{ item.duration }}</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-link btn-sm p-0 text-primary trigger-manual-alert" 
+                                                            data-asn="{{ item.asn }}" 
+                                                            data-ip="{{ item.remote_ip }}">
+                                                        <i class="fas fa-paper-plane"></i>
+                                                    </button>
+                                                </td>
+                                                <td class="text-end">
+                                                    <button class="btn btn-link btn-sm p-0 text-secondary view-peer-detail" 
+                                                            data-asn="{{ item.asn }}" 
+                                                            data-ip="{{ item.remote_ip }}">
+                                                        <i class="fas fa-search"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            <tr><td colspan="5" class="text-muted small text-center py-2 italic">No active Phase 3</td></tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-dark shadow-sm border-0 d-flex align-items-center mt-3 bg-white">
+    <i class="fas fa-lightbulb text-warning fa-2x me-3"></i>
+    <div class="text-dark small">
+        <strong>Real-time Update Active:</strong> Grafik disinkronkan via WebSocket. 
+        Sinkronisasi waktu: <span class="fw-bold">\u23f0 \U0001F30D</span> (UTC Literal).
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // State Global
+    let currentRange = "24h";
+    let currentMode = "down"; 
+    let chartInstance = null;
+
+    // WebSocket Initialization
+    const socket = io(window.location.origin);
+
+    const themes = {
+        down: {
+            label: "Total Down Incidents",
+            colorStart: "rgba(220, 53, 69, 0.8)",
+            colorEnd: "rgba(220, 53, 69, 0.1)",
+            borderColor: "rgba(192, 57, 43, 1)"
+        },
+        flap: {
+            label: "Total Flapping Events",
+            colorStart: "rgba(13, 110, 253, 0.8)",
+            colorEnd: "rgba(13, 110, 253, 0.1)",
+            borderColor: "rgba(11, 94, 215, 1)"
+        }
+    };
+
+    function updateBadgeUI(isHeartbeat = false) {
+        const now = new Date();
+        // Fix Encoding: \u23f0 = ?
+        const timeStr = "\u23f0 " + now.toISOString().replace('T', ' ').substring(0, 19) + " UTC";
+        $('#lastUpdateLabel').text(timeStr);
+        
+        const colorClass = isHeartbeat ? 'bg-success' : 'bg-info';
+        $('#syncBadge').addClass(colorClass).removeClass('bg-secondary');
+        setTimeout(() => $('#syncBadge').addClass('bg-secondary').removeClass(colorClass), 800);
+    }
+
+    function createGradient(ctx, colorStart, colorEnd) {
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, colorStart);
+        gradient.addColorStop(1, colorEnd);
+        return gradient;
+    }
+
+    function changeRange(range) {
+        currentRange = range;
+        updateDashboard();
+    }
+
+    function changeMode(mode) {
+        currentMode = mode;
+        updateDashboard();
+    }
+
+    function updateDashboard() {
+        const badge = document.getElementById("loadingBadge");
+        badge.innerText = "Syncing...";
+        
+        const apiPath = `/api/stats/flapping?range=${currentRange}&type=${currentMode}`;
+        
+        fetch(apiPath)
+            .then(response => response.json())
+            .then(data => {
+                renderChart(data);
+                badge.innerText = data.length + " AS Analyzed";
+            });
+    }
+
+    function renderChart(data) {
+        const labels = data.map(item => "AS" + item.asn);
+        const counts = data.map(item => item.count);
+        const theme = themes[currentMode];
+        
+        const modeLabel = currentMode === 'down' ? 'Incidents' : 'Flapping';
+        document.getElementById("chartTitle").innerHTML = `<i class="fas fa-chart-bar me-2"></i> Top Peers ${modeLabel} (${currentRange})`;
+        
+        const ctx = document.getElementById("analyticsChart").getContext("2d");
+        if (chartInstance) chartInstance.destroy();
+
+        chartInstance = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: theme.label,
+                    data: counts,
+                    backgroundColor: createGradient(ctx, theme.colorStart, theme.colorEnd),
+                    borderColor: theme.borderColor,
+                    borderWidth: 2,
+                    borderRadius: 6,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 500 },
+                scales: {
+                    y: { beginAtZero: true, grid: { borderDash: [4, 4] }, ticks: { stepSize: 1 } },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+    // --- REAL-TIME ENRICHMENT & DEDUPLICATION ---
+    function updateChartRealtime(asn, type) {
+        if (!chartInstance || currentMode !== type) return;
+
+        const targetLabel = "AS" + asn;
+        const index = chartInstance.data.labels.indexOf(targetLabel);
+
+        if (index > -1) {
+            chartInstance.data.datasets[0].data[index] += 1;
+        } else {
+            if (chartInstance.data.labels.length < 10) {
+                chartInstance.data.labels.push(targetLabel);
+                chartInstance.data.datasets[0].data.push(1);
+            }
+        }
+
+        let combined = chartInstance.data.labels.map((l, i) => {
+            return { label: l, value: chartInstance.data.datasets[0].data[i] };
+        });
+        
+        combined.sort((a, b) => b.value - a.value);
+        
+        chartInstance.data.labels = combined.slice(0, 10).map(x => x.label);
+        chartInstance.data.datasets[0].data = combined.slice(0, 10).map(x => x.value);
+        
+        chartInstance.update();
+
+        $('#chartCard').addClass('update-pulse');
+        setTimeout(() => $('#chartCard').removeClass('update-pulse'), 1000);
+        updateBadgeUI();
+    }
+
+    // --- RELIABILITY LISTENERS ---
+    socket.on('heartbeat', (data) => {
+        updateBadgeUI(true);
+    });
+
+    socket.on('bgp_down', (data) => {
+        updateChartRealtime(data.asn, 'down');
+    });
+
+    socket.on('flapping_event', (data) => {
+        updateChartRealtime(data.asn, 'flap');
+    });
+
+    socket.on('disconnect', () => {
+        $('#syncBadge').addClass('bg-danger').removeClass('bg-secondary');
+        $('#lastUpdateLabel').text("DISCONNECTED");
+    });
+
+    socket.on('reconnect', () => {
+        $('#syncBadge').addClass('bg-success').removeClass('bg-danger');
+        updateDashboard(); 
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        updateDashboard();
+    });
+</script>
+{% endblock %}
